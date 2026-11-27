@@ -1,3 +1,249 @@
 /* ==========================================================
    DERS PROGRAMI SAYFASI - sadece dersler.html'de kullanılır
    ========================================================== */
+/* ----------------------------------------------------------
+   1. SINIF RENKLERİ (değişken tanımlayan class'lar)
+   ---------------------------------------------------------- */
+.sinif-1 {
+  --ders-rengi: linear-gradient(135deg, var(--bakir), #a8722c);
+}
+
+.sinif-2 {
+  --ders-rengi: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+}
+
+/* ----------------------------------------------------------
+   2. RENK AÇIKLAMASI VE NOT
+   ---------------------------------------------------------- */
+.program-aciklama {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--metin-soluk);
+}
+
+.program-aciklama li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.program-aciklama i {
+  color: var(--bakir);
+}
+
+.renk-noktasi {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--ders-rengi);
+}
+
+.program-notu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--metin-soluk);
+}
+
+.program-notu i {
+  color: var(--bakir);
+}
+
+/* ----------------------------------------------------------
+   3. PROGRAM IZGARASI (CSS GRID)
+   ---------------------------------------------------------- */
+.program-karti {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--cizgi);
+  border-radius: 24px;
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+}
+
+.program-kaydirma {
+  overflow-x: auto;
+}
+
+.program-izgarasi {
+  --etiket-genisligi: 120px;
+  display: grid;
+  /* 1 gün sütunu + 8 saat sütunu */
+  grid-template-columns: var(--etiket-genisligi) repeat(8, minmax(90px, 1fr));
+  /* 1 başlık satırı + 5 gün satırı */
+  grid-template-rows: auto repeat(5, minmax(100px, auto));
+  min-width: 900px;
+}
+
+/* Başlık satırı */
+.kose-hucre {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--metin-soluk);
+}
+
+.saat-basligi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  text-align: center;
+}
+
+.saat-basligi strong {
+  font-family: var(--yazi-baslik);
+  font-size: 1.1rem;
+  color: var(--lacivert);
+}
+
+.saat-basligi span {
+  font-size: 0.75rem;
+  color: var(--metin-soluk);
+}
+
+/* Gün satırı: tüm satırı kaplar.
+   Solda krem gün kutusu, sağda her saatte bir dikey çizgi */
+.gun {
+  grid-row: calc(var(--gun) + 1); /* 1. satır başlık, günler 2'den başlar */
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+  border-top: 1px solid var(--cizgi);
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  color: var(--lacivert);
+  background:
+    /* 1. katman: soldaki krem gün kutusu */
+    linear-gradient(var(--kirik-beyaz), var(--kirik-beyaz)) 0 0 /
+      var(--etiket-genisligi) 100% no-repeat,
+    /* 2. katman: saat sütunlarını ayıran dikey çizgiler */
+    repeating-linear-gradient(
+        90deg,
+        var(--cizgi) 0 1px,
+        transparent 1px calc(100% / 8)
+      )
+      var(--etiket-genisligi) 0 / calc(100% - var(--etiket-genisligi)) 100%
+      no-repeat;
+}
+
+/* ⭐ Ders bloğu: satırı ve sütunu veriden hesaplanır */
+.ders-blogu {
+  grid-row: calc(var(--gun) + 1);
+  grid-column: calc(var(--baslangic) + 1) / span var(--sure);
+  position: relative;
+  z-index: 1; /* gün satırının üstünde dursun */
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 6px;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  background: var(--ders-rengi);
+  box-shadow: 0 8px 18px rgba(11, 31, 58, 0.18);
+  color: var(--beyaz);
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+  /* Günlere ve saatlere göre sırayla belirsin */
+  animation: blok-belir 0.5s ease both;
+  animation-delay: calc(var(--gun) * 0.1s + var(--baslangic) * 0.03s);
+}
+
+@keyframes blok-belir {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+.ders-blogu:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(11, 31, 58, 0.25);
+}
+
+.ders-kodu {
+  align-self: flex-start;
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.ders-adi {
+  font-family: var(--yazi-baslik);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.ders-yeri,
+.ders-saati {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* Cuma: ders yok */
+.bos-gun {
+  grid-row: calc(var(--gun) + 1);
+  grid-column: 2 / -1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: var(--metin-soluk);
+}
+
+/* ----------------------------------------------------------
+   4. TELEFON: tablo gün gün kartlara dönüşür
+   ---------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .program-kaydirma {
+    overflow: visible;
+  }
+
+  .program-izgarasi {
+    display: flex; /* grid'i kapat, alt alta diz */
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .kose-hucre,
+  .saat-basligi {
+    display: none; /* saat başlıklarına gerek yok */
+  }
+
+  .gun {
+    margin-top: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-top: none;
+    border-radius: 10px;
+    background: var(--kirik-beyaz);
+  }
+
+  .ders-blogu {
+    margin: 0;
+  }
+
+  .bos-gun {
+    justify-content: flex-start;
+    padding-left: 1rem;
+  }
+}
