@@ -2,34 +2,6 @@
    YAYINLAR SAYFASI - sadece yayinlar.html'de kullanılır
    ========================================================== */
 
-.bant-istatistikleri {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bant-istatistikleri li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  font-size: 0.9rem;
-}
-
-.bant-istatistikleri strong {
-  font-family: var(--yazi-baslik);
-  font-size: 1.4rem;
-  line-height: 1;
-  color: var(--bakir-acik);
-}
 /* ----------------------------------------------------------
    2. YILLARA GÖRE YAYIN GRAFİĞİ (sadece CSS)
    ---------------------------------------------------------- */
