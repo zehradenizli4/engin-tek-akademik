@@ -100,8 +100,11 @@
   font-weight: 600;
 }
 
-/* Açılır menü (Dersler) */
 .acilir-menu {
+  /* Aktif öğe rengi (Bootstrap'in mavisi yerine) */
+  --bs-dropdown-link-active-bg: var(--kirik-beyaz);
+  --bs-dropdown-link-active-color: var(--bakir);
+
   border: none;
   border-radius: var(--kose);
   box-shadow: var(--golge);
