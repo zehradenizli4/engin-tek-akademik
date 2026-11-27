@@ -1,3 +1,326 @@
 /* ==========================================================
    DUYURULAR SAYFASI - sadece duyurular.html'de kullanılır
    ========================================================== */
+/* ----------------------------------------------------------
+   1. KATEGORİ RENKLERİ (değişken tanımlayan class'lar)
+   ---------------------------------------------------------- */
+.kategori-odev {
+  --kategori-rengi: var(--bakir);
+}
+
+.kategori-sinav {
+  --kategori-rengi: #b8433a;
+}
+
+.kategori-not {
+  --kategori-rengi: var(--yesil);
+}
+
+.kategori-genel {
+  --kategori-rengi: var(--lacivert-acik);
+}
+
+/* ----------------------------------------------------------
+   2. KATEGORİ FİLTRESİ (JS'siz: radio + :has)
+   ---------------------------------------------------------- */
+.duyurular {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.kategori-filtresi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 3rem;
+  padding: 0;
+}
+
+.kategori-filtresi label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background-color: var(--beyaz);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--metin-soluk);
+  cursor: pointer;
+  transition:
+    border-color var(--gecis),
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.kategori-filtresi label:hover {
+  border-color: var(--lacivert);
+  color: var(--lacivert);
+}
+
+.kategori-filtresi input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kategori-noktasi {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--kategori-rengi);
+}
+
+.kategori-filtresi small {
+  display: grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background-color: var(--kirik-beyaz);
+  font-size: 0.72rem;
+  color: var(--lacivert);
+}
+
+/* Seçili filtre: "Hepsi" lacivert, diğerleri kendi kategori renginde */
+.kategori-filtresi label:has(input:checked) {
+  border-color: var(--kategori-rengi, var(--lacivert));
+  background-color: var(--kategori-rengi, var(--lacivert));
+  color: var(--beyaz);
+}
+
+.kategori-filtresi label:has(input:checked) .kategori-noktasi {
+  background-color: var(--beyaz);
+}
+
+.kategori-filtresi label:has(input:focus-visible) {
+  outline: 3px solid var(--bakir);
+  outline-offset: 2px;
+}
+
+/* ⭐ Filtre: seçili kategori dışındaki kartları gizle */
+.duyurular:has(#kat-odev:checked) .duyuru-karti:not(.kategori-odev),
+.duyurular:has(#kat-sinav:checked) .duyuru-karti:not(.kategori-sinav),
+.duyurular:has(#kat-not:checked) .duyuru-karti:not(.kategori-not),
+.duyurular:has(#kat-genel:checked) .duyuru-karti:not(.kategori-genel) {
+  display: none;
+}
+
+/* ⭐ İÇ İÇE :has() → o kategoride hiç duyurusu OLMAYAN ayı da gizle */
+.duyurular:has(#kat-odev:checked) .ay-grubu:not(:has(.kategori-odev)),
+.duyurular:has(#kat-sinav:checked) .ay-grubu:not(:has(.kategori-sinav)),
+.duyurular:has(#kat-not:checked) .ay-grubu:not(:has(.kategori-not)),
+.duyurular:has(#kat-genel:checked) .ay-grubu:not(:has(.kategori-genel)) {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   3. AY GRUPLARI VE YAPIŞKAN AY BAŞLIĞI
+   ---------------------------------------------------------- */
+.ay-grubu {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Kaydırırken üst menünün altına yapışır, sonraki ay gelince itilir */
+.ay-basligi {
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 1.15rem;
+}
+
+.ay-basligi i {
+  color: var(--bakir);
+}
+
+/* Başlığın sağına uzanan ince çizgi */
+.ay-basligi::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--cizgi);
+}
+
+/* ----------------------------------------------------------
+   4. DUYURU KARTLARI
+   ---------------------------------------------------------- */
+.duyuru-karti {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--cizgi);
+  border-left: 4px solid var(--kategori-rengi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+  animation: duyuru-belir 0.45s ease both; /* filtre değişince yeniden belirir */
+}
+
+@keyframes duyuru-belir {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.duyuru-karti:hover {
+  transform: translateX(4px);
+  box-shadow: var(--golge);
+}
+
+/* Takvim yaprağı */
+.duyuru-gunu {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 74px;
+  border-radius: 12px;
+  background-color: var(--kirik-beyaz);
+  border-top: 4px solid var(--kategori-rengi);
+}
+
+.duyuru-gunu strong {
+  font-family: var(--yazi-baslik);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--lacivert);
+}
+
+.duyuru-gunu span {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--metin-soluk);
+}
+
+.duyuru-etiketleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.kategori-etiketi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  /* Kategori renginin açık tonu */
+  background-color: color-mix(in srgb, var(--kategori-rengi) 14%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--kategori-rengi);
+}
+
+/* Yanıp sönen YENİ rozeti */
+.yeni-rozeti {
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--yesil);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--beyaz);
+  animation: yeni-yanip-son 1.6s ease-in-out infinite;
+}
+
+@keyframes yeni-yanip-son {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.sabit-rozeti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bakir);
+}
+
+.duyuru-icerik h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.duyuru-icerik p {
+  margin: 0 0 0.6rem;
+  font-size: 0.93rem;
+  color: var(--metin-soluk);
+}
+
+.duyuru-icerik p:last-child {
+  margin-bottom: 0;
+}
+
+.duyuru-linki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lacivert);
+  text-decoration: none;
+}
+
+.duyuru-linki i {
+  transition: transform var(--gecis);
+}
+
+.duyuru-linki:hover {
+  color: var(--bakir);
+}
+
+.duyuru-linki:hover i {
+  transform: translateX(4px);
+}
+
+/* 📌 Sabitlenmiş duyuru */
+.duyuru-karti.sabit {
+  border-color: var(--bakir);
+  border-width: 1px 1px 1px 4px;
+  background: linear-gradient(
+    135deg,
+    rgba(192, 138, 62, 0.08),
+    var(--beyaz) 55%
+  );
+}
+
+/* Telefonda takvim yaprağı küçülsün */
+@media (max-width: 575.98px) {
+  .duyuru-karti {
+    gap: 0.9rem;
+    padding: 1.1rem;
+  }
+
+  .duyuru-gunu {
+    width: 56px;
+    height: 62px;
+  }
+
+  .duyuru-gunu strong {
+    font-size: 1.4rem;
+  }
+}
