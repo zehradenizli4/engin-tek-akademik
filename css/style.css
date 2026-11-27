@@ -23,6 +23,9 @@
   --metin: #1f2633;
   --metin-soluk: #5b6472;
   --cizgi: #e2dccd;
+  /* Durum renkleri */
+  --yesil: #1f9d55;
+  --yesil-acik: #e6f4ec;
 
   /* Yazı tipleri */
   --yazi-baslik: "Space Grotesk", "Segoe UI", sans-serif;

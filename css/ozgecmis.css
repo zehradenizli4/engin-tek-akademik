@@ -468,3 +468,162 @@
     transform: rotate(-135deg);
   }
 }
+/* ----------------------------------------------------------
+   4. AKADEMİK GÖREVLER VE SEKTÖR DENEYİMİ
+   ---------------------------------------------------------- */
+.sutun-basligi {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+.deneyim-listesi {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.deneyim-karti {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  transition:
+    box-shadow var(--gecis),
+    border-color var(--gecis),
+    transform var(--gecis);
+}
+
+.deneyim-karti:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--golge);
+}
+
+.deneyim-ikon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--kirik-beyaz);
+  font-size: 1.5rem;
+  color: var(--lacivert);
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.deneyim-karti:hover .deneyim-ikon {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+.deneyim-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.deneyim-tarihi {
+  font-family: var(--yazi-baslik);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bakir);
+}
+
+.deneyim-karti h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.deneyim-kurum {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.deneyim-birim {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--metin-soluk);
+}
+
+/* Güncel görev: bakır kenar ve hafif bakır zemin */
+.deneyim-guncel {
+  border-color: var(--bakir);
+  background: linear-gradient(
+    135deg,
+    rgba(192, 138, 62, 0.08),
+    var(--beyaz) 60%
+  );
+}
+
+.deneyim-guncel .deneyim-ikon {
+  background-color: var(--bakir);
+  color: var(--beyaz);
+}
+
+/* "Şu an" rozeti */
+.durum-rozeti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--yesil-acik);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--yesil);
+}
+
+/* Canlı nokta ve etrafına yayılan dalga */
+.canli-nokta {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--yesil);
+}
+
+.canli-nokta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--yesil);
+  animation: canli-dalga 1.8s ease-out infinite;
+}
+
+@keyframes canli-dalga {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Proje türü etiketi */
+.proje-etiketi {
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--lacivert);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--beyaz);
+}
+
+/* Yer tutucu kart: kesik çizgili, şeffaf */
+.deneyim-bos {
+  border: 2px dashed var(--cizgi);
+  background-color: transparent;
+}
+
+.deneyim-bos .deneyim-ikon {
+  background-color: transparent;
+  border: 2px dashed var(--cizgi);
+  color: var(--metin-soluk);
+}
