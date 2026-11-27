@@ -224,7 +224,92 @@ a:hover {
 .tumunu-gor:hover i {
   transform: translateX(5px);
 }
+/* ----------------------------------------------------------
+   İÇ SAYFA BAŞLIK BANDI (tüm iç sayfalarda)
+   ---------------------------------------------------------- */
+.sayfa-bandi {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  background-color: var(--lacivert);
+  color: rgba(255, 255, 255, 0.75);
+}
 
+.sayfa-bandi::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  pointer-events: none;
+}
+
+.sayfa-bandi::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  bottom: -60%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(192, 138, 62, 0.3), transparent 65%);
+  pointer-events: none;
+}
+
+.sayfa-bandi .container {
+  position: relative;
+  z-index: 1;
+}
+
+.sayfa-bandi h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.5rem, 1.6rem + 3.5vw, 4rem);
+  color: var(--beyaz);
+}
+
+.sayfa-bandi p {
+  max-width: 50ch;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.sayfa-bandi-ikon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) rotate(-8deg);
+  font-size: clamp(6rem, 15vw, 11rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 201, 154, 0.35);
+  pointer-events: none;
+}
+
+.yol-haritasi {
+  --bs-breadcrumb-divider: "›";
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.4);
+  --bs-breadcrumb-item-active-color: var(--bakir-acik);
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.yol-haritasi a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+.yol-haritasi a:hover {
+  color: var(--beyaz);
+}
+
+@media (max-width: 767.98px) {
+  .sayfa-bandi-ikon {
+    display: none;
+  }
+}
 /* ----------------------------------------------------------
    ERİŞİLEBİLİRLİK: hareket istemeyenler için animasyonları kapat
    (Bu blok her zaman dosyanın EN SONUNDA kalsın)

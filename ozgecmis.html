@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Öğr. Gör. Engin TEK - eğitim bilgileri, akademik görevler ve sektör deneyimi"
+    />
+    <title>Özgeçmiş | Öğr. Gör. Engin TEK</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Kendi CSS dosyalarımız (sıra önemli: önce ortak, sonra sayfaya özel) -->
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/navbar.css" rel="stylesheet" />
+    <link href="css/footer.css" rel="stylesheet" />
+    <link href="css/ozgecmis.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg ust-menu">
+        <div class="container">
+          <!-- Logo -->
+          <a class="navbar-brand logo" href="index.html">
+            <span class="logo-rozet">ET</span>
+            <span class="logo-yazi">
+              <small>Öğr. Gör.</small>
+              Engin TEK
+            </span>
+          </a>
+
+          <!-- Mobil menü butonu -->
+          <button
+            class="navbar-toggler menu-dugmesi"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#anaMenu"
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menüyü aç veya kapat"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <!-- Menü linkleri -->
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav ms-auto menu-listesi">
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="index.html">Ana Sayfa</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link menu-linki aktif"
+                  aria-current="page"
+                  href="ozgecmis.html"
+                  >Özgeçmiş</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="yayinlar.html">Yayınlar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="tezler-projeler.html"
+                  >Tezler &amp; Projeler</a
+                >
+              </li>
+
+              <!-- Açılır menü -->
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link menu-linki dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Dersler</a
+                >
+                <ul class="dropdown-menu dropdown-menu-end acilir-menu">
+                  <li>
+                    <a class="dropdown-item" href="dersler.html"
+                      ><i class="bi bi-calendar-week"></i> Ders Programı</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="ders-notlari.html"
+                      ><i class="bi bi-file-earmark-pdf"></i> Ders Notları</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="odevler.html"
+                      ><i class="bi bi-clipboard-check"></i> Ödevler</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="duyurular.html"
+                  >Duyurular</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="iletisim.html">İletişim</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SAYFA BAŞLIK BANDI -->
+      <section class="sayfa-bandi">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb yol-haritasi">
+              <li class="breadcrumb-item">
+                <a href="index.html">Ana Sayfa</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                Özgeçmiş
+              </li>
+            </ol>
+          </nav>
+          <h1>Özgeçmiş</h1>
+          <p>Eğitim hayatı, akademik görevleri ve sektör deneyimi.</p>
+          <i class="bi bi-person-vcard sayfa-bandi-ikon" aria-hidden="true"></i>
+        </div>
+      </section>
+    </main>
+
+    <footer class="alt-bilgi">
+      <div class="container">
+        <div class="row g-5">
+          <!-- 1. Sütun: Logo ve tanıtım -->
+          <div class="col-lg-4">
+            <a class="logo logo-acik" href="index.html">
+              <span class="logo-rozet">ET</span>
+              <span class="logo-yazi">
+                <small>Öğr. Gör.</small>
+                Engin TEK
+              </span>
+            </a>
+            <p class="alt-bilgi-metni">
+              Samsun Üniversitesi Teknik Bilimler MYO, Makine Resim ve
+              Konstrüksiyonu Programı öğretim görevlisi.
+            </p>
+            <div class="sosyal-ikonlar">
+              <a
+                href="https://avesis.samsun.edu.tr/engin.tek"
+                target="_blank"
+                rel="noopener"
+                aria-label="AVESİS profili"
+              >
+                <i class="bi bi-mortarboard"></i>
+              </a>
+              <a
+                href="mailto:engin.tek@samsun.edu.tr"
+                aria-label="E-posta gönder"
+              >
+                <i class="bi bi-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Sütun: Sayfalar -->
+          <div class="col-6 col-lg-2">
+            <h3 class="alt-bilgi-baslik">Sayfalar</h3>
+            <ul class="alt-bilgi-linkleri">
+              <li><a href="index.html">Ana Sayfa</a></li>
+              <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+              <li><a href="yayinlar.html">Yayınlar</a></li>
+              <li><a href="tezler-projeler.html">Tezler &amp; Projeler</a></li>
+            </ul>
+          </div>
+
+          <!-- 3. Sütun: Öğrenciler için -->
+          <div class="col-6 col-lg-3">
+            <h3 class="alt-bilgi-baslik">Öğrenciler İçin</h3>
+            <ul class="alt-bilgi-linkleri">
+              <li><a href="dersler.html">Ders Programı</a></li>
+              <li><a href="ders-notlari.html">Ders Notları</a></li>
+              <li><a href="odevler.html">Ödevler</a></li>
+              <li><a href="duyurular.html">Duyurular</a></li>
+            </ul>
+          </div>
+
+          <!-- 4. Sütun: İletişim -->
+          <div class="col-lg-3">
+            <h3 class="alt-bilgi-baslik">İletişim</h3>
+            <ul class="iletisim-listesi">
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:engin.tek@samsun.edu.tr"
+                  >engin.tek@samsun.edu.tr</a
+                >
+              </li>
+              <li>
+                <i class="bi bi-building"></i>
+                <span>Teknik Bilimler Meslek Yüksekokulu</span>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt"></i>
+                <span>Samsun Üniversitesi, Samsun</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- En alt satır -->
+        <div class="alt-bilgi-alt">
+          <p>&copy; 2026 Öğr. Gör. Engin TEK. Tüm hakları saklıdır.</p>
+          <p>
+            OYG109 İleri CSS dersi kapsamında Amine Zehra DENİZLİ tarafından
+            hazırlanmıştır.
+          </p>
+          <a href="#" class="yukari-cik" aria-label="Sayfanın başına dön">
+            <i class="bi bi-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS: mobil menünün açılıp kapanması için -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
