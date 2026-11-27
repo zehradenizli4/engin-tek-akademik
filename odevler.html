@@ -97,7 +97,7 @@
                     >
                   </li>
                   <li>
-                          <a class="dropdown-item " href="ders-notlari.html"
+                          <a class="dropdown-item" href="ders-notlari.html"
                       ><i class="bi bi-file-earmark-pdf"></i> Ders Notları</a
                     >
                   </li>
@@ -145,6 +145,33 @@
         </div>
       </section>
   </main>
+
+    <!-- ÖDEV BİLDİRİMİ (JS'siz kapatılabilir) -->
+    <div class="bildirim-alani">
+      <input type="checkbox" id="bildirim-kapat" class="bildirim-kontrol">
+      <aside class="bildirim" role="alert">
+        <label for="bildirim-kapat" class="bildirim-kapat" aria-label="Bildirimi kapat">
+          <i class="bi bi-x-lg"></i>
+        </label>
+
+        <span class="bildirim-ikon"><i class="bi bi-bell-fill"></i></span>
+
+        <div class="bildirim-metni">
+          <strong>Ödev teslimine az kaldı!</strong>
+          <p>
+            <b>MRK109 Teknik Resim</b> ödevinin son teslim tarihi
+            <b>5 Aralık 2026</b>. Ödevinizi <span class="zip-vurgu">.zip</span>
+            formatında yükleyiniz.
+          </p>
+          <a href="mailto:engin.tek@samsun.edu.tr?subject=MRK109%20Teknik%20Resim%20Odev%20Teslimi" class="bildirim-dugmesi">
+            <i class="bi bi-upload"></i> Ödevi Yükle
+          </a>
+        </div>
+
+        <span class="bildirim-sureci" aria-hidden="true"></span>
+      </aside>
+    </div>
+
     <footer class="alt-bilgi">
       <div class="container">
         <div class="row g-5">

@@ -345,6 +345,16 @@ a:hover {
   color: var(--bakir-acik);
 }
 /* ----------------------------------------------------------
+   1. SINIF RENKLERİ (değişken tanımlayan class'lar)
+   ---------------------------------------------------------- */
+.sinif-1 {
+  --ders-rengi: linear-gradient(135deg, var(--bakir), #a8722c);
+}
+
+.sinif-2 {
+  --ders-rengi: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+}
+/* ----------------------------------------------------------
    ERİŞİLEBİLİRLİK: hareket istemeyenler için animasyonları kapat
    (Bu blok her zaman dosyanın EN SONUNDA kalsın)
    ---------------------------------------------------------- */

@@ -1,16 +1,6 @@
 /* ==========================================================
    DERS PROGRAMI SAYFASI - sadece dersler.html'de kullanılır
    ========================================================== */
-/* ----------------------------------------------------------
-   1. SINIF RENKLERİ (değişken tanımlayan class'lar)
-   ---------------------------------------------------------- */
-.sinif-1 {
-  --ders-rengi: linear-gradient(135deg, var(--bakir), #a8722c);
-}
-
-.sinif-2 {
-  --ders-rengi: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
-}
 
 /* ----------------------------------------------------------
    2. RENK AÇIKLAMASI VE NOT
