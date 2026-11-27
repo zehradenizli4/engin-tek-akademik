@@ -627,3 +627,154 @@
   border: 2px dashed var(--cizgi);
   color: var(--metin-soluk);
 }
+/* ----------------------------------------------------------
+   5. YETKİNLİKLER
+   ---------------------------------------------------------- */
+.yetkinlik-grubu {
+  height: 100%;
+  padding: 1.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+}
+
+.yetkinlik-baslik {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.yetkinlik-baslik i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--bakir), var(--bakir-acik));
+  font-size: 1.25rem;
+  color: var(--beyaz);
+}
+
+.yetkinlik-baslik h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.yetkinlik-etiketleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yetkinlik-etiketleri li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background-color: var(--kirik-beyaz);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--lacivert);
+  cursor: default;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis),
+    border-color var(--gecis);
+}
+
+.yetkinlik-etiketleri li:hover {
+  border-color: var(--lacivert);
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+/* ----------------------------------------------------------
+   6. CV İNDİRME ALANI: dönen ışık halkalı kutu
+   ---------------------------------------------------------- */
+
+/* Açıyı animasyonla değiştirebilmek için @property ile türünü tanımlıyoruz */
+@property --aci {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Dış kutu: aslında içi dolu, dönen bir renk çemberi.
+   padding: 2px kadarı kenarda görünür, gerisini iç kutu kapatır. */
+.cv-alani {
+  margin-top: 4rem;
+  padding: 2px;
+  border-radius: 24px;
+  background: conic-gradient(
+    from var(--aci),
+    var(--bakir),
+    transparent 25%,
+    transparent 50%,
+    var(--bakir-acik) 60%,
+    transparent 85%,
+    var(--bakir)
+  );
+  animation: halka-don 6s linear infinite;
+}
+
+@keyframes halka-don {
+  to {
+    --aci: 360deg;
+  }
+}
+
+/* İç kutu */
+.cv-ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cv-ikon {
+  flex: none;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--bakir-acik);
+}
+
+.cv-metin {
+  flex: 1 1 300px; /* büyü, küçül, ama 300px'ten dar olma */
+}
+
+.cv-metin h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  color: var(--beyaz);
+}
+
+.cv-metin p {
+  margin: 0;
+}
+
+.cv-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Lacivert zeminde çerçeveli buton beyaz olsun */
+.cv-alani .dugme-cizgi {
+  border-color: var(--beyaz);
+  color: var(--beyaz);
+}
+
+.cv-alani .dugme-cizgi:hover {
+  background-color: var(--beyaz);
+  color: var(--lacivert);
+}
