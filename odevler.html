@@ -294,6 +294,155 @@
           </div>
         </div>
       </section>
+            <!-- ÖĞRENCİ ÇALIŞMALARI GALERİSİ -->
+      <section class="bolum bolum-krem" id="galeri">
+        <div class="container galeri">
+
+          <div class="baslik-satiri">
+            <div>
+              <span class="ust-etiket">Galeri</span>
+              <h2>Öğrenci Çalışmaları</h2>
+            </div>
+
+            <fieldset class="galeri-filtresi">
+              <legend class="visually-hidden">Derse göre filtrele</legend>
+              <label><input type="radio" name="galeri-filtre" id="galeri-hepsi" checked> Hepsi</label>
+              <label><input type="radio" name="galeri-filtre" id="galeri-mrk109"> MRK109</label>
+              <label><input type="radio" name="galeri-filtre" id="galeri-mrk201"> MRK201</label>
+              <label><input type="radio" name="galeri-filtre" id="galeri-mrk205"> MRK205</label>
+            </fieldset>
+          </div>
+
+          <!-- Bento ızgara -->
+          <div class="galeri-izgarasi">
+
+            <a href="#calisma-1" class="calisma ders-mrk109 calisma-uzun">
+              <!-- GÖRSEL GELİNCE: <img src="img/calismalar/calisma-1.jpg" alt="İzdüşüm çizimi"> -->
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-rulers"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>İzdüşüm Çizimi</strong>
+                <span>MRK109 · Teknik Resim</span>
+              </div>
+            </a>
+
+            <a href="#calisma-2" class="calisma ders-mrk201 calisma-genis">
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-gear-wide-connected"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>Dişli Çark Resmi</strong>
+                <span>MRK201 · Makine Resmi II</span>
+              </div>
+            </a>
+
+            <a href="#calisma-3" class="calisma ders-mrk205">
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-box"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>3B Parça Modeli</strong>
+                <span>MRK205 · BD Çizim II</span>
+              </div>
+            </a>
+
+            <a href="#calisma-4" class="calisma ders-mrk109">
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-bounding-box"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>Kesit Görünüş</strong>
+                <span>MRK109 · Teknik Resim</span>
+              </div>
+            </a>
+
+            <a href="#calisma-5" class="calisma ders-mrk201 calisma-uzun">
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-nut"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>Cıvata Bağlantısı</strong>
+                <span>MRK201 · Makine Resmi II</span>
+              </div>
+            </a>
+
+            <a href="#calisma-6" class="calisma ders-mrk205 calisma-genis">
+              <div class="calisma-gorsel yer-tutucu"><i class="bi bi-diagram-3"></i></div>
+              <div class="calisma-perde">
+                <i class="bi bi-zoom-in"></i>
+                <strong>Montaj Resmi</strong>
+                <span>MRK205 · BD Çizim II</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- ========== LIGHTBOX'LAR (JS'siz, :target ile açılır) ========== -->
+
+        <div class="lightbox" id="calisma-1">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-rulers"></i></div>
+            <figcaption><strong>İzdüşüm Çizimi</strong> MRK109 · Teknik Resim · 1. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-6" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-2" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+        <div class="lightbox" id="calisma-2">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-gear-wide-connected"></i></div>
+            <figcaption><strong>Dişli Çark Resmi</strong> MRK201 · Makine Resmi II · 2. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-1" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-3" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+        <div class="lightbox" id="calisma-3">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-box"></i></div>
+            <figcaption><strong>3B Parça Modeli</strong> MRK205 · BD Çizim II · 2. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-2" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-4" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+        <div class="lightbox" id="calisma-4">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-bounding-box"></i></div>
+            <figcaption><strong>Kesit Görünüş</strong> MRK109 · Teknik Resim · 1. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-3" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-5" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+        <div class="lightbox" id="calisma-5">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-nut"></i></div>
+            <figcaption><strong>Cıvata Bağlantısı</strong> MRK201 · Makine Resmi II · 2. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-4" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-6" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+        <div class="lightbox" id="calisma-6">
+          <a href="#galeri" class="lightbox-arka" aria-label="Kapat"></a>
+          <figure class="lightbox-ic">
+            <div class="lightbox-gorsel yer-tutucu"><i class="bi bi-diagram-3"></i></div>
+            <figcaption><strong>Montaj Resmi</strong> MRK205 · BD Çizim II · 2. Sınıf öğrencisi</figcaption>
+          </figure>
+          <a href="#galeri" class="lightbox-kapat" aria-label="Kapat"><i class="bi bi-x-lg"></i></a>
+          <a href="#calisma-5" class="lightbox-ok lightbox-onceki" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+          <a href="#calisma-1" class="lightbox-ok lightbox-sonraki" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+        </div>
+
+      </section>
   </main>
 
     <!-- ÖDEV BİLDİRİMİ (JS'siz kapatılabilir) -->

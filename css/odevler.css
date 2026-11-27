@@ -525,3 +525,316 @@
     position: static;
   }
 }
+/* ----------------------------------------------------------
+   5. GALERİ FİLTRESİ (JS'siz: radio + :has)
+   ---------------------------------------------------------- */
+.galeri-filtresi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.3rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background-color: var(--beyaz);
+}
+
+.galeri-filtresi label {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--metin-soluk);
+  cursor: pointer;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.galeri-filtresi input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.galeri-filtresi label:has(input:checked) {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+.galeri-filtresi label:has(input:focus-visible) {
+  outline: 3px solid var(--bakir);
+  outline-offset: 2px;
+}
+
+/* Seçili dersin dışındakileri gizle */
+.galeri:has(#galeri-mrk109:checked) .calisma:not(.ders-mrk109),
+.galeri:has(#galeri-mrk201:checked) .calisma:not(.ders-mrk201),
+.galeri:has(#galeri-mrk205:checked) .calisma:not(.ders-mrk205) {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   6. BENTO GALERİ IZGARASI
+   ---------------------------------------------------------- */
+.galeri-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 220px; /* her satır 220px */
+  grid-auto-flow: dense; /* boşlukları sonraki kutularla doldur */
+  gap: 1rem;
+}
+
+/* 2 satır yüksek kutu */
+.calisma-uzun {
+  grid-row: span 2;
+}
+
+/* 2 sütun geniş kutu */
+.calisma-genis {
+  grid-column: span 2;
+}
+
+.calisma {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  color: var(--beyaz);
+  text-decoration: none;
+  animation: liste-belir 0.45s ease both; /* filtre değişince yeniden belirir */
+}
+
+@keyframes liste-belir {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* Görsel (yer tutucu ya da gerçek <img>) */
+.calisma-gorsel,
+.calisma img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.calisma:hover .calisma-gorsel,
+.calisma:hover img {
+  transform: scale(1.08);
+}
+
+/* Teknik çizim kâğıdı gibi yer tutucu */
+.yer-tutucu {
+  display: grid;
+  place-items: center;
+  background-color: var(--beyaz);
+  background-image:
+    linear-gradient(rgba(11, 31, 58, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 31, 58, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--cizgi);
+}
+
+.yer-tutucu i {
+  font-size: 4rem;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--lacivert-acik);
+}
+
+/* Üzerine gelince alttan kayan lacivert perde */
+.calisma-perde {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgba(11, 31, 58, 0.92),
+    rgba(11, 31, 58, 0.1) 70%
+  );
+  opacity: 0;
+  transition: opacity var(--gecis);
+}
+
+.calisma-perde strong {
+  font-family: var(--yazi-baslik);
+  font-size: 1.1rem;
+  transform: translateY(12px);
+  transition: transform var(--gecis);
+}
+
+.calisma-perde span {
+  font-size: 0.82rem;
+  color: var(--bakir-acik);
+  transform: translateY(12px);
+  transition: transform var(--gecis) 0.05s;
+}
+
+/* Ortadaki büyüteç */
+.calisma-perde i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--bakir);
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: transform var(--gecis);
+}
+
+.calisma:hover .calisma-perde,
+.calisma:focus-visible .calisma-perde {
+  opacity: 1;
+}
+
+.calisma:hover .calisma-perde strong,
+.calisma:hover .calisma-perde span {
+  transform: translateY(0);
+}
+
+.calisma:hover .calisma-perde i {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Telefonda 2 sütunluk geniş kutular taşmasın */
+@media (max-width: 575.98px) {
+  .calisma-genis {
+    grid-column: span 1;
+  }
+}
+
+/* ----------------------------------------------------------
+   7. LIGHTBOX (JS'siz, :target ile)
+   ---------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: rgba(7, 21, 40, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Başta gizli */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+/* ⭐ URL'deki #id bu lightbox ise göster */
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Arkadaki boş alan: tıklayınca kapatır */
+.lightbox-arka {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-out;
+}
+
+.lightbox-ic {
+  position: relative; /* arka linkin üstünde dursun */
+  width: min(900px, 90vw);
+  margin: 0;
+  transform: scale(0.9);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lightbox:target .lightbox-ic {
+  transform: scale(1);
+}
+
+.lightbox-gorsel,
+.lightbox-ic img {
+  width: 100%;
+  max-height: 75vh;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  object-fit: contain;
+  background-color: var(--beyaz);
+}
+
+.lightbox-gorsel i {
+  font-size: 7rem;
+}
+
+.lightbox-ic figcaption {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox-ic figcaption strong {
+  display: block;
+  font-family: var(--yazi-baslik);
+  font-size: 1.2rem;
+  color: var(--beyaz);
+}
+
+/* Kapat ve ok butonları */
+.lightbox-kapat,
+.lightbox-ok {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-size: 1.3rem;
+  color: var(--beyaz);
+  text-decoration: none;
+  transition:
+    background-color var(--gecis),
+    border-color var(--gecis);
+}
+
+.lightbox-kapat:hover,
+.lightbox-ok:hover {
+  border-color: var(--bakir);
+  background-color: var(--bakir);
+  color: var(--beyaz);
+}
+
+.lightbox-kapat {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.lightbox-ok {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-onceki {
+  left: 1.5rem;
+}
+
+.lightbox-sonraki {
+  right: 1.5rem;
+}
+
+/* Telefonda oklar alta insin */
+@media (max-width: 767.98px) {
+  .lightbox-ok {
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+}
