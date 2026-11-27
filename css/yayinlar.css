@@ -32,3 +32,232 @@
   line-height: 1;
   color: var(--bakir-acik);
 }
+/* ----------------------------------------------------------
+   2. YILLARA GÖRE YAYIN GRAFİĞİ (sadece CSS)
+   ---------------------------------------------------------- */
+.grafik-karti {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--cizgi);
+  border-radius: 24px;
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+}
+
+.grafik-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.grafik-ust h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+/* Renk açıklaması */
+.grafik-aciklama {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.grafik-aciklama li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.renk-kutusu {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.renk-makale {
+  background-color: var(--lacivert);
+}
+
+.renk-bildiri {
+  background-color: var(--bakir);
+}
+
+/* Grafik alanı: solda eksen, sağda sütunlar */
+.grafik-alani {
+  --grafik-yuksekligi: 280px;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  padding-bottom: 2.5rem; /* yıllar için alt boşluk */
+}
+
+/* Sol eksen: sayılar alttan yukarı dizilir */
+.grafik-eksen {
+  display: flex;
+  flex-direction: column-reverse; /* 0 en altta, 5 en üstte */
+  justify-content: space-between;
+  height: var(--grafik-yuksekligi);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--metin-soluk);
+}
+
+.grafik-eksen li {
+  line-height: 0; /* sayı tam çizgi hizasında dursun */
+}
+
+/* Sütunların durduğu alan + yatay kılavuz çizgileri */
+.grafik-sutunlari {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.5rem, 3vw, 2rem);
+  align-items: end;
+  height: var(--grafik-yuksekligi);
+  border-bottom: 2px solid var(--lacivert);
+  /* Her 1 birimde bir yatay çizgi: 100% / 5 = %20 aralıkla */
+  background-image: repeating-linear-gradient(
+    to top,
+    var(--cizgi) 0 1px,
+    transparent 1px calc(100% / var(--en-fazla))
+  );
+}
+
+/* Tek bir sütunun kolonu */
+.grafik-sutunu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.sutun-toplam {
+  margin-bottom: 0.4rem;
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  color: var(--lacivert);
+}
+
+/* Çubuğun yüksekliği veriden HESAPLANIYOR:
+   (makale + bildiri) / en fazla × %100 */
+.sutun-cubugu {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: min(64px, 80%);
+  height: calc((var(--makale) + var(--bildiri)) / var(--en-fazla) * 100%);
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  transform-origin: bottom; /* aşağıdan yukarı büyüsün */
+  animation: sutun-buyu 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--sira) * 0.15s); /* sırayla */
+  transition: filter var(--gecis);
+}
+
+@keyframes sutun-buyu {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Parçalar: flex oranı = yayın sayısı */
+.cubuk-bildiri {
+  flex: var(--bildiri);
+  background: linear-gradient(var(--bakir-acik), var(--bakir));
+}
+
+.cubuk-makale {
+  flex: var(--makale);
+  background: linear-gradient(var(--lacivert-acik), var(--lacivert));
+}
+
+/* Yıl etiketi: eksenin altında */
+.sutun-yili {
+  position: absolute;
+  bottom: -2.25rem;
+  font-family: var(--yazi-baslik);
+  font-weight: 600;
+  color: var(--metin-soluk);
+}
+
+/* Üzerine gelince */
+.grafik-sutunu:hover .sutun-cubugu {
+  filter: brightness(1.15);
+}
+
+.grafik-sutunu:hover .sutun-yili {
+  color: var(--bakir);
+}
+
+/* Bilgi balonu: çubuğun hemen üstünde, başta gizli */
+.grafik-ipucu {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(
+    (var(--makale) + var(--bildiri)) / var(--en-fazla) * 100% + 2.5rem
+  );
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  background-color: var(--lacivert);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--gecis),
+    transform var(--gecis);
+}
+
+.grafik-ipucu strong {
+  margin-right: 0.3rem;
+  color: var(--bakir-acik);
+}
+
+/* Balonun altındaki küçük ok */
+.grafik-ipucu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--lacivert);
+  transform: translateX(-50%);
+}
+
+.grafik-sutunu:hover .grafik-ipucu {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.grafik-kaynak {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
+}
+
+/* Telefonda grafik biraz kısalsın */
+@media (max-width: 575.98px) {
+  .grafik-alani {
+    --grafik-yuksekligi: 220px;
+  }
+
+  .grafik-ipucu {
+    font-size: 0.72rem;
+  }
+}
