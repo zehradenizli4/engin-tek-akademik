@@ -1,0 +1,104 @@
+/* ==========================================================
+   İLETİŞİM SAYFASI - sadece iletisim.html'de kullanılır
+   ========================================================== */
+/* ----------------------------------------------------------
+   1. İLETİŞİM KARTLARI (bandın üstüne taşan)
+   ---------------------------------------------------------- */
+.iletisim-kartlari {
+  position: relative;
+  z-index: 2;
+  margin-top: -3rem; /* lacivert bandın üstüne taşsın */
+}
+
+.iletisim-karti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+  text-align: center;
+  color: var(--metin);
+  text-decoration: none;
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+}
+
+/* Alttan açılan bakır çizgi */
+.iletisim-karti::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--bakir);
+  transform: scaleX(0);
+  transition: transform var(--gecis);
+}
+
+/* Sadece link olan kartlar hareket etsin */
+a.iletisim-karti:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(11, 31, 58, 0.15);
+  color: var(--metin);
+}
+
+a.iletisim-karti:hover::after {
+  transform: scaleX(1);
+}
+
+.iletisim-ikon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+  font-size: 1.6rem;
+  color: var(--beyaz);
+  /* Dış halka: ikinci gölge */
+  box-shadow: 0 0 0 6px var(--kirik-beyaz);
+  transition: transform var(--gecis);
+}
+
+a.iletisim-karti:hover .iletisim-ikon {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.iletisim-karti h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.iletisim-karti p {
+  margin: 0 auto 0.75rem;
+  font-size: 0.93rem;
+  color: var(--metin-soluk);
+  overflow-wrap: anywhere;
+}
+
+.iletisim-eylem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bakir);
+}
+
+.iletisim-eylem i {
+  transition: transform var(--gecis);
+}
+
+a.iletisim-karti:hover .iletisim-eylem i {
+  transform: translateX(4px);
+}
