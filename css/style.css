@@ -789,6 +789,268 @@ a:hover {
 }
 
 /* ----------------------------------------------------------
+   10. BAŞLIK SATIRI VE "TÜMÜNÜ GÖR" LİNKİ
+   ---------------------------------------------------------- */
+.baslik-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.baslik-satiri h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.4rem);
+}
+
+.tumunu-gor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--lacivert);
+}
+
+.tumunu-gor i {
+  transition: transform var(--gecis);
+}
+
+.tumunu-gor:hover {
+  color: var(--bakir);
+}
+
+.tumunu-gor:hover i {
+  transform: translateX(5px);
+}
+
+/* ----------------------------------------------------------
+   11. YAYIN KARTLARI
+   ---------------------------------------------------------- */
+.yayin-karti {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  overflow: hidden;
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis),
+    border-color var(--gecis);
+}
+
+/* Soldaki bakır şerit: üzerine gelince yukarıdan aşağı büyür */
+.yayin-karti::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--bakir);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--gecis);
+}
+
+.yayin-karti:hover {
+  transform: translateX(6px);
+  border-color: transparent;
+  box-shadow: var(--golge);
+}
+
+.yayin-karti:hover::before {
+  transform: scaleY(1);
+}
+
+.yayin-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.yayin-turu {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--kirik-beyaz);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bakir);
+}
+
+.yayin-yili {
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  color: var(--metin-soluk);
+}
+
+.yayin-karti h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.yayin-dergi {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--metin-soluk);
+}
+
+.yayin-linki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ----------------------------------------------------------
+   12. DUYURU PANELİ
+   ---------------------------------------------------------- */
+.duyuru-paneli {
+  position: sticky; /* kaydırırken ekranda sabit kalır */
+  top: 100px; /* üst menünün altında dursun */
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 25px 50px rgba(11, 31, 58, 0.25);
+}
+
+.duyuru-baslik h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--beyaz);
+}
+
+.duyuru-baslik i {
+  color: var(--bakir-acik);
+}
+
+.duyuru-listesi {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.duyuru {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.duyuru:first-child {
+  padding-top: 0;
+}
+
+.duyuru p {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.duyuru p strong {
+  color: var(--bakir-acik);
+}
+
+/* Takvim yaprağı gibi tarih kutusu */
+.duyuru-tarihi {
+  flex: none; /* daralmasın */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 64px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--bakir);
+}
+
+.duyuru-tarihi strong {
+  font-family: var(--yazi-baslik);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--beyaz);
+}
+
+.duyuru-tarihi small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bakir-acik);
+}
+
+.duyuru-etiketi {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Acil duyuru (ödev uyarısı) */
+.duyuru-acil {
+  margin-inline: -1rem;
+  margin-bottom: 0.5rem;
+  padding: 1rem !important;
+  border: 1px solid rgba(192, 138, 62, 0.5);
+  border-radius: var(--kose);
+  background-color: rgba(192, 138, 62, 0.12);
+}
+
+.duyuru-acil .duyuru-etiketi {
+  background-color: var(--bakir);
+  color: var(--beyaz);
+  animation: nabiz 2s infinite;
+}
+
+/* Nabız gibi atan halka */
+@keyframes nabiz {
+  0% {
+    box-shadow: 0 0 0 0 rgba(192, 138, 62, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(192, 138, 62, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(192, 138, 62, 0);
+  }
+}
+
+/* Lacivert zemindeki "Tüm duyurular" linki */
+.tumunu-gor-acik {
+  color: var(--beyaz);
+}
+
+.tumunu-gor-acik:hover {
+  color: var(--bakir-acik);
+}
+
+/* Küçük ekranda panel sabit kalmasın */
+@media (max-width: 991.98px) {
+  .duyuru-paneli {
+    position: static;
+  }
+}
+
+/* ----------------------------------------------------------
    ERİŞİLEBİLİRLİK: hareket istemeyenler için animasyonları kapat
    (Bu blok her zaman dosyanın EN SONUNDA kalsın)
    ---------------------------------------------------------- */
