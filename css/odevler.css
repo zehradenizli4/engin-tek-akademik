@@ -190,3 +190,338 @@
     bottom: 1rem;
   }
 }
+/* ----------------------------------------------------------
+   2. DURUM RENKLERİ (değişken tanımlayan class'lar)
+   ---------------------------------------------------------- */
+.durum-acil {
+  --durum-rengi: var(--bakir);
+}
+
+.durum-acik {
+  --durum-rengi: var(--yesil);
+}
+
+.durum-kapali {
+  --durum-rengi: #9aa1ad;
+}
+
+/* Başlık yanındaki açıklama */
+.durum-aciklamasi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--metin-soluk);
+}
+
+.durum-aciklamasi li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.durum-noktasi {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--durum-rengi);
+}
+
+/* ----------------------------------------------------------
+   3. ÖDEV KARTLARI
+   ---------------------------------------------------------- */
+.odev-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.odev-karti {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 18px;
+  background-color: var(--beyaz);
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+}
+
+.odev-karti:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--golge);
+}
+
+.odev-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Ders kodu rozeti (ders notları sayfasındakinin küçüğü) */
+.grup-kodu {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--ders-rengi);
+  font-family: var(--yazi-baslik);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--beyaz);
+}
+
+.durum-rozeti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  /* Durum renginin %15'i: color-mix ile açık ton */
+  background-color: color-mix(in srgb, var(--durum-rengi) 15%, transparent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--durum-rengi);
+}
+
+.odev-govde {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Takvim yaprağı */
+.teslim-tarihi {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 68px;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.teslim-tarihi span {
+  padding: 0.2rem 0;
+  background-color: var(--durum-rengi);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--beyaz);
+}
+
+.teslim-tarihi strong {
+  padding: 0.35rem 0;
+  font-family: var(--yazi-baslik);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--lacivert);
+}
+
+.odev-govde h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+}
+
+.odev-govde p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--metin-soluk);
+}
+
+.odev-bilgileri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px dashed var(--cizgi);
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--metin-soluk);
+}
+
+.odev-bilgileri i {
+  margin-right: 0.25rem;
+  color: var(--bakir);
+}
+
+/* Süre çubuğu */
+.sure-cubugu {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--kirik-beyaz);
+}
+
+.sure-cubugu span {
+  display: block;
+  width: var(--gecen); /* HTML'deki yüzdeye kadar dolu */
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--durum-rengi);
+  transform-origin: left;
+  animation: sure-dol 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+
+@keyframes sure-dol {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.sure-alani small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--metin-soluk);
+}
+
+.odev-dugmesi {
+  justify-content: center;
+  margin-top: auto; /* buton her zaman kartın en altında */
+}
+
+/* ⭐ Teslimi yaklaşan kart: bakır kenar ve nabız */
+.odev-karti.durum-acil {
+  border: 2px solid var(--bakir);
+  animation: acil-nabiz 2.2s ease-out infinite;
+}
+
+@keyframes acil-nabiz {
+  0% {
+    box-shadow: 0 0 0 0 rgba(192, 138, 62, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(192, 138, 62, 0);
+  }
+}
+
+/* Süresi dolan kart: soluk ve gri */
+.odev-karti.durum-kapali {
+  background-color: var(--kirik-beyaz);
+  opacity: 0.75;
+  filter: grayscale(0.7);
+}
+
+.odev-karti.durum-kapali:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.dugme-pasif {
+  border: 2px dashed var(--cizgi);
+  color: var(--metin-soluk);
+  cursor: not-allowed;
+}
+
+.dugme-pasif:hover {
+  transform: none;
+}
+
+/* ----------------------------------------------------------
+   4. TESLİM KURALLARI
+   ---------------------------------------------------------- */
+.teslim-kurallari {
+  position: sticky;
+  top: 100px;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.teslim-kurallari h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  color: var(--beyaz);
+}
+
+.teslim-kurallari h3 i {
+  color: var(--bakir-acik);
+}
+
+/* Numaralı liste: numaralar CSS sayacıyla, yuvarlak rozetlerde */
+.teslim-kurallari ol {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: kural;
+}
+
+.teslim-kurallari li {
+  position: relative;
+  padding-left: 2.25rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  counter-increment: kural;
+}
+
+.teslim-kurallari li::before {
+  content: counter(kural);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--bakir);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--beyaz);
+}
+
+.teslim-kurallari strong {
+  color: var(--bakir-acik);
+}
+
+.teslim-kurallari code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  color: var(--beyaz);
+}
+
+.zip-ipucu {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.07);
+  font-size: 0.85rem;
+}
+
+.zip-ipucu i {
+  font-size: 1.5rem;
+  color: var(--bakir-acik);
+}
+
+.zip-ipucu p {
+  margin: 0;
+}
+
+.zip-ipucu strong {
+  display: block;
+  color: var(--beyaz);
+}
+
+@media (max-width: 991.98px) {
+  .teslim-kurallari {
+    position: static;
+  }
+}

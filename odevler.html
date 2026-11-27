@@ -144,6 +144,156 @@
           <i class="bi bi-clipboard-check sayfa-bandi-ikon" aria-hidden="true"></i>
         </div>
       </section>
+            <!-- GÜNCEL ÖDEVLER -->
+      <section class="bolum">
+        <div class="container">
+
+          <div class="baslik-satiri">
+            <div>
+              <span class="ust-etiket">Ödevler</span>
+              <h2>Güncel Ödevler</h2>
+            </div>
+            <ul class="durum-aciklamasi">
+              <li class="durum-acil"><span class="durum-noktasi"></span> Teslimi yaklaşıyor</li>
+              <li class="durum-acik"><span class="durum-noktasi"></span> Devam ediyor</li>
+              <li class="durum-kapali"><span class="durum-noktasi"></span> Süresi doldu</li>
+            </ul>
+          </div>
+
+          <div class="row g-4">
+
+            <!-- Sol: Ödev kartları -->
+            <div class="col-lg-8">
+              <div class="odev-listesi">
+
+                <!-- ÖDEV 1: Teslimi yaklaşıyor -->
+                <article class="odev-karti durum-acil" style="--gecen: 70%">
+                  <div class="odev-ust">
+                    <span class="grup-kodu sinif-1">MRK109</span>
+                    <span class="durum-rozeti"><i class="bi bi-alarm"></i> Teslimi yaklaşıyor</span>
+                  </div>
+
+                  <div class="odev-govde">
+                    <time class="teslim-tarihi" datetime="2026-12-05">
+                      <span>Aralık</span>
+                      <strong>05</strong>
+                    </time>
+                    <div>
+                      <h3>İzdüşüm Çizimleri</h3>
+                      <p>Verilen üç parçanın ön, üst ve yan görünüşlerini çizerek ölçülendiriniz.</p>
+                    </div>
+                  </div>
+
+                  <ul class="odev-bilgileri">
+                    <li><i class="bi bi-calendar-plus"></i> Veriliş: 14 Kasım 2026</li>
+                    <li><i class="bi bi-file-earmark-zip"></i> Format: .zip</li>
+                    <li><i class="bi bi-envelope"></i> Teslim: e-posta</li>
+                  </ul>
+
+                  <div class="sure-alani">
+                    <div class="sure-cubugu"><span></span></div>
+                    <small>Sürenin büyük kısmı doldu</small>
+                  </div>
+
+                  <a href="mailto:engin.tek@samsun.edu.tr?subject=MRK109%20Izdusum%20Cizimleri%20Odevi" class="dugme dugme-ana odev-dugmesi">
+                    <i class="bi bi-upload"></i> Ödevi Yükle
+                  </a>
+                </article>
+
+                <!-- ÖDEV 2: Devam ediyor -->
+                <article class="odev-karti durum-acik" style="--gecen: 10%">
+                  <div class="odev-ust">
+                    <span class="grup-kodu sinif-2">MRK205</span>
+                    <span class="durum-rozeti"><i class="bi bi-hourglass-split"></i> Devam ediyor</span>
+                  </div>
+
+                  <div class="odev-govde">
+                    <time class="teslim-tarihi" datetime="2026-12-19">
+                      <span>Aralık</span>
+                      <strong>19</strong>
+                    </time>
+                    <div>
+                      <h3>Montaj Resmi Çizimi</h3>
+                      <p>Bilgisayar destekli çizim programında verilen makine parçasının montaj resmini hazırlayınız.</p>
+                    </div>
+                  </div>
+
+                  <ul class="odev-bilgileri">
+                    <li><i class="bi bi-calendar-plus"></i> Veriliş: 26 Kasım 2026</li>
+                    <li><i class="bi bi-file-earmark-zip"></i> Format: .zip</li>
+                    <li><i class="bi bi-envelope"></i> Teslim: e-posta</li>
+                  </ul>
+
+                  <div class="sure-alani">
+                    <div class="sure-cubugu"><span></span></div>
+                    <small>Süre yeni başladı</small>
+                  </div>
+
+                  <a href="mailto:engin.tek@samsun.edu.tr?subject=MRK205%20Montaj%20Resmi%20Odevi" class="dugme dugme-ana odev-dugmesi">
+                    <i class="bi bi-upload"></i> Ödevi Yükle
+                  </a>
+                </article>
+
+                <!-- ÖDEV 3: Süresi doldu -->
+                <article class="odev-karti durum-kapali" style="--gecen: 100%">
+                  <div class="odev-ust">
+                    <span class="grup-kodu sinif-2">MRK201</span>
+                    <span class="durum-rozeti"><i class="bi bi-lock"></i> Süresi doldu</span>
+                  </div>
+
+                  <div class="odev-govde">
+                    <time class="teslim-tarihi" datetime="2026-11-14">
+                      <span>Kasım</span>
+                      <strong>14</strong>
+                    </time>
+                    <div>
+                      <h3>Dişli Çark Çizimi</h3>
+                      <p>Düz dişli çarkın standart gösterimini ve teknik resmini çiziniz.</p>
+                    </div>
+                  </div>
+
+                  <ul class="odev-bilgileri">
+                    <li><i class="bi bi-calendar-plus"></i> Veriliş: 31 Ekim 2026</li>
+                    <li><i class="bi bi-file-earmark-zip"></i> Format: .zip</li>
+                  </ul>
+
+                  <div class="sure-alani">
+                    <div class="sure-cubugu"><span></span></div>
+                    <small>Teslim süresi sona erdi</small>
+                  </div>
+
+                  <span class="dugme odev-dugmesi dugme-pasif" aria-disabled="true">
+                    <i class="bi bi-lock"></i> Teslim kapandı
+                  </span>
+                </article>
+
+              </div>
+            </div>
+
+            <!-- Sağ: Teslim kuralları -->
+            <div class="col-lg-4">
+              <aside class="teslim-kurallari">
+                <h3><i class="bi bi-list-check"></i> Teslim Kuralları</h3>
+                <!-- HOCADAN TEYİT EDİLECEK: teslim yeri ve dosya adı kuralı -->
+                <ol>
+                  <li>Tüm dosyaları tek bir <strong>.zip</strong> dosyasında toplayınız.</li>
+                  <li>Dosya adını <code>ogrencino_ad_soyad.zip</code> şeklinde veriniz.</li>
+                  <li>E-postanın konu satırına ders kodunu ve ödev adını yazınız.</li>
+                  <li>Ödevler son teslim günü saat <strong>23:59</strong>'a kadar gönderilmelidir.</li>
+                </ol>
+                <div class="zip-ipucu">
+                  <i class="bi bi-file-earmark-zip"></i>
+                  <p>
+                    <strong>Nasıl zip yapılır?</strong>
+                    Dosyaları seçin → sağ tık → <em>Sıkıştırılmış (zip) klasöre gönder</em>.
+                  </p>
+                </div>
+              </aside>
+            </div>
+
+          </div>
+        </div>
+      </section>
   </main>
 
     <!-- ÖDEV BİLDİRİMİ (JS'siz kapatılabilir) -->
