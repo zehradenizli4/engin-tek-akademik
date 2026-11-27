@@ -102,3 +102,337 @@ a.iletisim-karti:hover .iletisim-ikon {
 a.iletisim-karti:hover .iletisim-eylem i {
   transform: translateX(4px);
 }
+/* ----------------------------------------------------------
+   2. FORM KARTI
+   ---------------------------------------------------------- */
+.form-karti {
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--cizgi);
+  border-radius: 24px;
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+}
+
+.form-karti h2 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+.form-aciklama {
+  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--metin-soluk);
+}
+
+.zorunlu {
+  color: #b8433a;
+}
+
+/* ----------------------------------------------------------
+   3. YÜZEN ETİKETLİ FORM ALANLARI
+   ---------------------------------------------------------- */
+.form-alani {
+  position: relative;
+}
+
+.form-girdi {
+  width: 100%;
+  padding: 1.1rem 1rem 0.6rem;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 12px;
+  background-color: var(--beyaz);
+  font: inherit;
+  color: var(--metin);
+  transition:
+    border-color var(--gecis),
+    box-shadow var(--gecis);
+  appearance: none; /* tarayıcının varsayılan görünümünü kaldır */
+}
+
+textarea.form-girdi {
+  resize: vertical; /* sadece dikeyde büyütülebilsin */
+  min-height: 140px;
+}
+
+/* Açılır listenin sağındaki ok (CSS ile çizilmiş) */
+select.form-girdi {
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--lacivert) 50%),
+    linear-gradient(135deg, var(--lacivert) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.form-girdi:focus {
+  outline: none;
+  border-color: var(--bakir);
+  box-shadow: 0 0 0 4px rgba(192, 138, 62, 0.15);
+}
+
+/* Etiket başta kutunun içinde */
+.form-etiketi {
+  position: absolute;
+  top: 0.95rem;
+  left: 1rem;
+  padding: 0 0.35rem;
+  margin-left: -0.35rem;
+  border-radius: 4px;
+  background-color: var(--beyaz);
+  font-size: 0.95rem;
+  color: var(--metin-soluk);
+  pointer-events: none; /* tıklama kutuya geçsin */
+  transition:
+    top var(--gecis),
+    font-size var(--gecis),
+    color var(--gecis);
+}
+
+/* ⭐ YÜZEN ETİKET:
+   kutuya odaklanınca VEYA kutu boş değilse (placeholder görünmüyorsa)
+   etiket yukarı kayar */
+.form-girdi:focus + .form-etiketi,
+.form-girdi:not(:placeholder-shown) + .form-etiketi,
+select.form-girdi:valid + .form-etiketi {
+  top: -0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bakir);
+}
+
+/* ⭐ CANLI DOĞRULAMA:
+   :user-invalid → kullanıcı alanla etkileşime girdikten SONRA hatalıysa */
+.form-girdi:user-invalid {
+  border-color: #b8433a;
+}
+
+.form-girdi:user-invalid + .form-etiketi {
+  color: #b8433a;
+}
+
+.hata-mesaji {
+  display: none;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: #b8433a;
+}
+
+/* ~ : sonra gelen herhangi bir kardeş */
+.form-girdi:user-invalid ~ .hata-mesaji {
+  display: block;
+}
+
+/* Doğru doldurulmuş alan: yeşil kenar ve ✓ */
+.form-girdi:user-valid {
+  border-color: var(--yesil);
+}
+
+.form-alani:has(.form-girdi:user-valid:not(select))::after {
+  content: "✓";
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  font-weight: 700;
+  color: var(--yesil);
+}
+
+/* ----------------------------------------------------------
+   4. ÖZEL TASARIM ONAY KUTUSU
+   ---------------------------------------------------------- */
+.onay-kutusu {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--metin-soluk);
+  cursor: pointer;
+}
+
+.onay-kutusu input {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  border: 2px solid var(--cizgi);
+  border-radius: 6px;
+  background-color: var(--beyaz);
+  cursor: pointer;
+  appearance: none; /* varsayılan kutuyu tamamen kaldır */
+  transition:
+    background-color var(--gecis),
+    border-color var(--gecis);
+}
+
+/* İşaret: sadece iki kenarlığı olan döndürülmüş dikdörtgen = ✓ */
+.onay-kutusu input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 6px;
+  height: 11px;
+  border-right: 2.5px solid var(--beyaz);
+  border-bottom: 2.5px solid var(--beyaz);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+
+.onay-kutusu input:checked {
+  border-color: var(--bakir);
+  background-color: var(--bakir);
+}
+
+.onay-kutusu input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.onay-kutusu input:focus-visible {
+  outline: 3px solid var(--bakir);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------
+   5. GÖNDER BUTONU
+   ---------------------------------------------------------- */
+.form-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gonder-dugmesi {
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    opacity var(--gecis),
+    background-color var(--gecis),
+    transform var(--gecis);
+}
+
+/* ⭐ Form geçersizken buton soluk ve tıklanamaz */
+.iletisim-formu:invalid .gonder-dugmesi {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.form-ipucu {
+  font-size: 0.82rem;
+  color: var(--metin-soluk);
+}
+
+/* ----------------------------------------------------------
+   6. HAFTALIK KONUM KARTI
+   ---------------------------------------------------------- */
+.konum-karti {
+  position: sticky;
+  top: 100px;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.konum-karti h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.35rem;
+  color: var(--beyaz);
+}
+
+.konum-karti h2 i {
+  color: var(--bakir-acik);
+}
+
+.konum-aciklama {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.konum-listesi {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.konum-listesi li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.06);
+  transition:
+    background-color var(--gecis),
+    transform var(--gecis);
+}
+
+.konum-listesi li:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.konum-gunu {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--bakir);
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  color: var(--beyaz);
+}
+
+.konum-listesi strong {
+  display: block;
+  color: var(--beyaz);
+}
+
+.konum-listesi small {
+  font-size: 0.82rem;
+}
+
+/* Cuma: ders yok */
+.konum-bos .konum-gunu {
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  background-color: transparent;
+}
+
+.randevu-notu {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(232, 201, 154, 0.3);
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.randevu-notu i {
+  font-size: 1.3rem;
+  color: var(--bakir-acik);
+}
+
+.randevu-notu p {
+  margin: 0;
+}
+
+.randevu-notu strong {
+  color: var(--bakir-acik);
+}
+
+@media (max-width: 991.98px) {
+  .konum-karti {
+    position: static;
+  }
+}

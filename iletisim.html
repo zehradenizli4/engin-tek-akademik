@@ -169,6 +169,143 @@
           </div>
         </div>
       </section>
+            <!-- İLETİŞİM FORMU VE HAFTALIK KONUM -->
+      <section class="bolum bolum-krem kareli-zemin">
+        <div class="container">
+          <div class="row g-4">
+
+            <!-- Sol: Form -->
+            <div class="col-lg-7">
+              <div class="form-karti">
+                <span class="ust-etiket">Mesaj</span>
+                <h2>Bize Yazın</h2>
+                <p class="form-aciklama">Zorunlu alanlar <span class="zorunlu">*</span> ile işaretlenmiştir.</p>
+
+                <form class="iletisim-formu" action="mailto:engin.tek@samsun.edu.tr" method="post" enctype="text/plain">
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="form-alani">
+                        <input type="text" id="ad" name="Ad Soyad" class="form-girdi" placeholder=" " required minlength="3">
+                        <label for="ad" class="form-etiketi">Ad Soyad <span class="zorunlu">*</span></label>
+                        <span class="hata-mesaji">En az 3 karakter giriniz.</span>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="form-alani">
+                        <input type="email" id="eposta" name="E-posta" class="form-girdi" placeholder=" " required>
+                        <label for="eposta" class="form-etiketi">E-posta <span class="zorunlu">*</span></label>
+                        <span class="hata-mesaji">Geçerli bir e-posta adresi giriniz.</span>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="form-alani">
+                        <input type="text" id="ogrenci-no" name="Ogrenci No" class="form-girdi" placeholder=" " inputmode="numeric" pattern="[0-9]{6,12}">
+                        <label for="ogrenci-no" class="form-etiketi">Öğrenci No</label>
+                        <span class="hata-mesaji">Sadece rakam, 6–12 hane.</span>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="form-alani">
+                        <select id="konu" name="Konu" class="form-girdi" required>
+                          <option value="" disabled selected hidden></option>
+                          <option>Ders hakkında</option>
+                          <option>Ödev teslimi</option>
+                          <option>Sınav</option>
+                          <option>Danışmanlık</option>
+                          <option>Diğer</option>
+                        </select>
+                        <label for="konu" class="form-etiketi">Konu <span class="zorunlu">*</span></label>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-alani">
+                        <textarea id="mesaj" name="Mesaj" class="form-girdi" rows="5" placeholder=" " required minlength="10"></textarea>
+                        <label for="mesaj" class="form-etiketi">Mesajınız <span class="zorunlu">*</span></label>
+                        <span class="hata-mesaji">Mesajınız en az 10 karakter olmalıdır.</span>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="onay-kutusu">
+                        <input type="checkbox" required>
+                        <span>Mesajımın e-posta programım aracılığıyla gönderileceğini biliyorum. <span class="zorunlu">*</span></span>
+                      </label>
+                    </div>
+
+                    <div class="col-12 form-alt">
+                      <button type="submit" class="dugme dugme-ana gonder-dugmesi">
+                        <i class="bi bi-send"></i> Gönder
+                      </button>
+                      <small class="form-ipucu">
+                        Form açılmazsa doğrudan <a href="mailto:engin.tek@samsun.edu.tr">engin.tek@samsun.edu.tr</a> adresine yazabilirsiniz.
+                      </small>
+                    </div>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+            <!-- Sağ: Haftalık konum -->
+            <div class="col-lg-5">
+              <aside class="konum-karti">
+                <h2><i class="bi bi-geo-alt"></i> Haftalık Konum</h2>
+                <p class="konum-aciklama">Ders programına göre hocanın gün içinde bulunduğu yerler.</p>
+
+                <ul class="konum-listesi">
+                  <li>
+                    <span class="konum-gunu">Pzt</span>
+                    <div>
+                      <strong>D215 · LAB2</strong>
+                      <small>08:30 – 12:15 · 13:15 – 17:00</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="konum-gunu">Sal</span>
+                    <div>
+                      <strong>D215</strong>
+                      <small>13:15 – 17:00</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="konum-gunu">Çar</span>
+                    <div>
+                      <strong>D215</strong>
+                      <small>13:15 – 17:00</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="konum-gunu">Per</span>
+                    <div>
+                      <strong>LAB2</strong>
+                      <small>13:15 – 17:00</small>
+                    </div>
+                  </li>
+                  <li class="konum-bos">
+                    <span class="konum-gunu">Cum</span>
+                    <div>
+                      <strong>Ders yok</strong>
+                      <small>Randevu ile görüşme</small>
+                    </div>
+                  </li>
+                </ul>
+
+                <!-- HOCADAN TEYİT EDİLECEK: ofis numarası ve görüşme saatleri -->
+                <div class="randevu-notu">
+                  <i class="bi bi-calendar-check"></i>
+                  <p>Görüşme için lütfen önceden <strong>e-posta ile randevu</strong> alınız.</p>
+                </div>
+              </aside>
+            </div>
+
+          </div>
+        </div>
+      </section>
 </main>
     <footer class="alt-bilgi">
       <div class="container">
