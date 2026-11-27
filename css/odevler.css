@@ -1,0 +1,192 @@
+/* ==========================================================
+   ÖDEVLER SAYFASI - sadece odevler.html'de kullanılır
+   ========================================================== */
+/* ----------------------------------------------------------
+   1. ÖDEV BİLDİRİMİ (sağ altta, telefon bildirimi gibi)
+   ---------------------------------------------------------- */
+
+/* Gizli checkbox: ekranda görünmez */
+.bildirim-kontrol {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bildirim {
+  position: fixed; /* sayfa kaysa da ekranın köşesinde kalır */
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1050;
+  display: flex;
+  gap: 1rem;
+  width: min(400px, calc(100vw - 2rem));
+  padding: 1.25rem 2.75rem 1.5rem 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(192, 138, 62, 0.4);
+  border-radius: 18px;
+  background-color: var(--lacivert);
+  box-shadow: 0 25px 60px rgba(11, 31, 58, 0.4);
+  color: rgba(255, 255, 255, 0.8);
+  /* 1 saniye bekle, sonra sağdan kayarak gel */
+  animation: bildirim-gir 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1s both;
+}
+
+@keyframes bildirim-gir {
+  from {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+/* ⭐ JS'SİZ KAPATMA:
+   Checkbox işaretliyse, hemen yanındaki (+) bildirimi gizle */
+.bildirim-kontrol:checked + .bildirim {
+  animation: bildirim-cik 0.4s ease forwards;
+}
+
+@keyframes bildirim-cik {
+  to {
+    opacity: 0;
+    transform: translateX(120%);
+    visibility: hidden;
+  }
+}
+
+/* Kapatma butonu */
+.bildirim-kapat {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.bildirim-kapat:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--beyaz);
+}
+
+/* Klavye ile checkbox'a gelince çarpı butonu çerçevelensin */
+.bildirim-kontrol:focus-visible + .bildirim .bildirim-kapat {
+  outline: 2px solid var(--bakir);
+}
+
+/* Sallanan zil */
+.bildirim-ikon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: var(--bakir);
+  font-size: 1.3rem;
+  color: var(--beyaz);
+}
+
+.bildirim-ikon i {
+  transform-origin: top center; /* zil tepesinden sallansın */
+  animation: zil-salla 2.5s ease-in-out 2s infinite;
+}
+
+@keyframes zil-salla {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  10% {
+    transform: rotate(18deg);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  40% {
+    transform: rotate(-6deg);
+  }
+}
+
+.bildirim-metni strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--yazi-baslik);
+  font-size: 1.05rem;
+  color: var(--beyaz);
+}
+
+.bildirim-metni p {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.bildirim-metni b {
+  color: var(--bakir-acik);
+}
+
+.zip-vurgu {
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--beyaz);
+}
+
+.bildirim-dugmesi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: var(--bakir);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--beyaz);
+  text-decoration: none;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.bildirim-dugmesi:hover {
+  background-color: var(--beyaz);
+  color: var(--lacivert);
+}
+
+/* Altta 8 saniyede dolan çizgi */
+.bildirim-sureci {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bakir), var(--bakir-acik));
+  transform-origin: left;
+  animation: surec-dol 8s linear 1.7s both;
+}
+
+@keyframes surec-dol {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Telefonda tam genişlik, ortada */
+@media (max-width: 575.98px) {
+  .bildirim {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
