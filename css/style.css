@@ -313,7 +313,8 @@ a:hover {
   overflow: hidden;
   background-color: var(--lacivert);
   color: var(--beyaz);
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: calc(clamp(4rem, 8vw, 7rem) + 3rem);
 }
 
 /* 3D yazıcı katmanları: yatay çizgiler yukarı doğru akar */
@@ -509,6 +510,115 @@ a:hover {
   .yuzen-kart-alt {
     right: -4%;
   }
+}
+
+/* ----------------------------------------------------------
+   7. METRİK KARTLARI
+   ---------------------------------------------------------- */
+
+/* CSS ile sayaç: @property, değişkene "tam sayı" türü verir.
+   Böylece tarayıcı 0'dan 13'e kadar ara değerleri hesaplayabilir. */
+@property --sayi {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.metrikler {
+  position: relative;
+  z-index: 2;
+  margin-top: -3rem; /* lacivert alanın üstüne taşır */
+}
+
+.metrik-karti {
+  position: relative;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+  overflow: hidden;
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+}
+
+/* Kartın üstündeki bakır çizgi: üzerine gelince açılır */
+.metrik-karti::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--bakir);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--gecis);
+}
+
+.metrik-karti:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(11, 31, 58, 0.14);
+}
+
+.metrik-karti:hover::before {
+  transform: scaleX(1);
+}
+
+.metrik-ikon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background-color: var(--kirik-beyaz);
+  color: var(--bakir);
+  font-size: 1.4rem;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.metrik-karti:hover .metrik-ikon {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+/* Sayaç */
+.metrik-sayi {
+  display: block;
+  font-family: var(--yazi-baslik);
+  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--lacivert);
+  animation: say 2s ease-out forwards;
+  counter-reset: sayac var(--sayi); /* --sayi değerini bir sayaca aktar */
+}
+
+.metrik-sayi::after {
+  content: counter(sayac); /* sayacı ekrana yaz */
+}
+
+@keyframes say {
+  to {
+    --sayi: var(--hedef); /* 0'dan hedef sayıya kadar artır */
+  }
+}
+
+.metrik-adi {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.metrik-kaynak {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
 }
 
 /* ----------------------------------------------------------
