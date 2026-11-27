@@ -220,3 +220,251 @@
     position: static;
   }
 }
+/* ----------------------------------------------------------
+   3. EĞİTİM ZAMAN ÇİZELGESİ
+   ---------------------------------------------------------- */
+.zaman-cizelgesi {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ortadaki dikey çizgi */
+.zaman-cizelgesi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(var(--bakir), var(--lacivert));
+  transform: translateX(-50%);
+}
+
+/* Her öğe genişliğin yarısını kaplar */
+.zaman-ogesi {
+  position: relative;
+  width: 50%;
+  padding: 0 3rem 3rem 0; /* sağda çizgiye boşluk */
+}
+
+/* Çift sıradakiler (2., 4.) sağ tarafa geçer */
+.zaman-ogesi:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 3rem 3rem;
+}
+
+/* Çizgi üzerindeki nokta */
+.zaman-noktasi {
+  position: absolute;
+  z-index: 1;
+  top: 1.75rem;
+  right: -11px;
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--bakir);
+  border-radius: 50%;
+  background-color: var(--beyaz);
+  transition:
+    background-color var(--gecis),
+    transform var(--gecis);
+}
+
+.zaman-ogesi:nth-child(even) .zaman-noktasi {
+  right: auto;
+  left: -11px;
+}
+
+/* Karta gelince noktası dolar ve büyür */
+.zaman-ogesi:hover .zaman-noktasi {
+  background-color: var(--bakir);
+  transform: scale(1.25);
+}
+
+/* Kart */
+.zaman-karti {
+  position: relative;
+  padding: 1.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+  transition:
+    transform var(--gecis),
+    border-color var(--gecis);
+}
+
+/* Kartın çizgiye bakan ok ucu: döndürülmüş küçük kare */
+.zaman-karti::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  right: -8px;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid var(--cizgi);
+  border-right: 1px solid var(--cizgi);
+  background-color: inherit;
+  transform: rotate(45deg);
+}
+
+.zaman-ogesi:nth-child(even) .zaman-karti::before {
+  right: auto;
+  left: -8px;
+  transform: rotate(-135deg); /* ok ucu sola baksın */
+}
+
+.zaman-ogesi:hover .zaman-karti {
+  transform: translateY(-4px);
+  border-color: var(--bakir);
+}
+
+.zaman-yili {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--lacivert);
+  font-family: var(--yazi-baslik);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--beyaz);
+}
+
+.derece-etiketi {
+  margin-left: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bakir);
+}
+
+.zaman-karti h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
+}
+
+.zaman-bolum {
+  margin-bottom: 0.75rem;
+  color: var(--metin-soluk);
+}
+
+.zaman-yer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
+}
+
+.zaman-yer i {
+  color: var(--bakir);
+}
+
+/* Vurgulu kart (yüksek lisans) */
+.zaman-ogesi-vurgu .zaman-karti {
+  border-color: var(--bakir);
+}
+
+.zaman-ogesi-vurgu .zaman-noktasi {
+  background-color: var(--bakir);
+}
+
+/* Tez kutusu */
+.tez-kutusu {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.tez-etiketi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bakir-acik);
+}
+
+.tez-adi {
+  margin: 0.6rem 0;
+  font-family: var(--yazi-baslik);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--beyaz);
+}
+
+.tez-bilgi {
+  margin-bottom: 0.75rem;
+}
+
+.tez-bilgi strong {
+  color: var(--bakir-acik);
+}
+
+.tez-linki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--bakir-acik);
+  text-decoration: none;
+}
+
+.tez-linki:hover {
+  color: var(--beyaz);
+}
+
+/* Kaydırınca kartların süzülerek belirmesi (scroll-driven animation).
+   @supports: sadece bu özelliği destekleyen tarayıcılarda çalışır,
+   desteklemeyenlerde kartlar normal görünür. */
+@supports (animation-timeline: view()) {
+  .zaman-karti {
+    animation: zaman-belir linear both;
+    animation-timeline: view(); /* zaman yerine kaydırmaya bağlı */
+    animation-range: entry 0% cover 30%; /* ekrana girerken oynasın */
+  }
+
+  @keyframes zaman-belir {
+    from {
+      opacity: 0;
+      translate: 0 50px;
+    }
+  }
+}
+
+/* Telefonda: çizgi sola, kartlar tek sütun */
+@media (max-width: 767.98px) {
+  .zaman-cizelgesi::before {
+    left: 11px;
+  }
+
+  .zaman-ogesi,
+  .zaman-ogesi:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 2rem 3rem;
+  }
+
+  .zaman-noktasi,
+  .zaman-ogesi:nth-child(even) .zaman-noktasi {
+    right: auto;
+    left: 0;
+  }
+
+  .zaman-karti::before,
+  .zaman-ogesi:nth-child(even) .zaman-karti::before {
+    right: auto;
+    left: -8px;
+    transform: rotate(-135deg);
+  }
+}
