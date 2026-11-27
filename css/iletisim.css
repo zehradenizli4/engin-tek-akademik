@@ -436,3 +436,107 @@ select.form-girdi:valid + .form-etiketi {
     position: static;
   }
 }
+/* ----------------------------------------------------------
+   7. HARİTA
+   ---------------------------------------------------------- */
+.harita-alani {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  background-color: var(--kirik-beyaz);
+}
+
+.harita-alani iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Sitenin renklerine uysun: hafif gri ve soluk */
+  filter: grayscale(0.6) contrast(1.05) opacity(0.9);
+  transition: filter 0.5s ease;
+}
+
+.harita-alani:hover iframe {
+  filter: none; /* üzerine gelince gerçek renkler */
+}
+
+/* Kart haritanın üstünde, container hizasında */
+.harita-alani .container {
+  position: relative;
+  height: 100%;
+  pointer-events: none; /* haritayı kaydırmayı engellemesin */
+}
+
+.adres-karti {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+  max-width: 360px;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgba(11, 31, 58, 0.25);
+  pointer-events: auto; /* kartın kendisi tıklanabilir */
+}
+
+.adres-ikon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--bakir);
+  font-size: 1.3rem;
+  color: var(--beyaz);
+}
+
+.adres-karti h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.adres-karti p {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--metin-soluk);
+}
+
+.adres-dugmesi {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.adres-dugmesi:hover {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+/* Telefonda kart haritanın altına insin */
+@media (max-width: 575.98px) {
+  .harita-alani {
+    height: auto;
+  }
+
+  .harita-alani iframe {
+    position: static;
+    height: 300px;
+  }
+
+  .harita-alani .container {
+    height: auto;
+    pointer-events: auto;
+  }
+
+  .adres-karti {
+    position: static;
+    max-width: none;
+    margin: -2rem 0 2rem;
+  }
+}
