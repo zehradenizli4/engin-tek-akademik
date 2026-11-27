@@ -247,3 +247,163 @@
     padding-left: 1rem;
   }
 }
+/* ----------------------------------------------------------
+   5. DERS KARTLARI
+   ---------------------------------------------------------- */
+.ders-karti {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+}
+
+.ders-karti:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(11, 31, 58, 0.15);
+}
+
+/* Üst renkli kısım */
+.ders-karti-ust {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: var(--ders-rengi); /* sinif-1 / sinif-2'den gelir */
+  color: var(--beyaz);
+}
+
+/* Üstteki ince kareli desen */
+.ders-karti-ust::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: background-position 0.8s ease;
+  pointer-events: none;
+}
+
+/* Karta gelince desen kayar */
+.ders-karti:hover .ders-karti-ust::after {
+  background-position: 20px 20px;
+}
+
+/* İçi boş dev ders kodu */
+.ders-karti-kodu {
+  position: relative;
+  z-index: 1;
+  font-family: var(--yazi-baslik);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+}
+
+.ders-karti-ikon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  font-size: 1.4rem;
+  transition: transform var(--gecis);
+}
+
+.ders-karti:hover .ders-karti-ikon {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* Gövde */
+.ders-karti-govde {
+  display: flex;
+  flex: 1; /* kalan yüksekliği doldur */
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.ders-karti-govde h3 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.ders-bilgileri {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--metin-soluk);
+}
+
+.ders-bilgileri li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ders-bilgileri i {
+  color: var(--bakir);
+}
+
+/* Alt kısım: her zaman kartın en altında */
+.ders-karti-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.not-rozeti {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--yesil-acik);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--yesil);
+}
+
+.not-rozeti.not-yok {
+  background-color: var(--kirik-beyaz);
+  color: var(--metin-soluk);
+}
+
+.ders-linki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lacivert);
+  text-decoration: none;
+}
+
+.ders-linki i {
+  transition: transform var(--gecis);
+}
+
+.ders-karti:hover .ders-linki {
+  color: var(--bakir);
+}
+
+.ders-karti:hover .ders-linki i {
+  transform: translateX(4px);
+}
