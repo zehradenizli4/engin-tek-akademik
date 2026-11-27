@@ -154,6 +154,111 @@
           <i class="bi bi-kanban sayfa-bandi-ikon" aria-hidden="true"></i>
         </div>
       </section>
+      <!-- YÜKSEK LİSANS TEZİ -->
+      <section class="bolum">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            <!-- Sol: CSS ile çizilmiş tez kapağı -->
+            <div class="col-lg-5">
+              <div class="tez-kapagi" aria-hidden="true">
+                <div class="kapak-ic">
+                  <span class="kapak-kurum"
+                    >Gaziantep Üniversitesi<br />Fen Bilimleri Enstitüsü</span
+                  >
+                  <span class="kapak-cizgi"></span>
+                  <span class="kapak-baslik"
+                    >Distortion Analysis in Large-Scale Additive Manufacturing
+                    Using Finite Element Method</span
+                  >
+                  <span class="kapak-tur">Yüksek Lisans Tezi</span>
+                  <span class="kapak-yazar">Engin TEK</span>
+                  <span class="kapak-danisman"
+                    >Danışman: Prof. Dr. Ömer EYERCİOĞLU</span
+                  >
+                  <span class="kapak-yil">2022</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ: Tez bilgileri -->
+            <div class="col-lg-7">
+              <span class="ust-etiket">Tez</span>
+              <h2 class="tez-baslik">Yüksek Lisans Tezi</h2>
+              <p class="tez-turkce">
+                Sonlu elemanlar yöntemi kullanılarak büyük ölçekli eklemeli
+                imalatta çarpılma analizleri
+              </p>
+
+              <dl class="tez-kunyesi">
+                <div>
+                  <dt>Tez No</dt>
+                  <dd class="tez-no">772208</dd>
+                </div>
+                <div>
+                  <dt>Yıl</dt>
+                  <dd>2022</dd>
+                </div>
+                <div>
+                  <dt>Tür</dt>
+                  <dd>Yüksek Lisans</dd>
+                </div>
+                <div>
+                  <dt>Dil</dt>
+                  <dd>İngilizce</dd>
+                </div>
+                <div>
+                  <dt>Üniversite</dt>
+                  <dd>Gaziantep Üniversitesi, Fen Bilimleri Enstitüsü</dd>
+                </div>
+                <div>
+                  <dt>Anabilim Dalı</dt>
+                  <dd>Makine Mühendisliği</dd>
+                </div>
+                <div>
+                  <dt>Danışman</dt>
+                  <dd>Prof. Dr. Ömer EYERCİOĞLU</dd>
+                </div>
+                <div>
+                  <dt>Konu</dt>
+                  <dd>Makine Mühendisliği</dd>
+                </div>
+              </dl>
+
+              <ul class="tez-konulari">
+                <li>Eklemeli İmalat</li>
+                <li>Büyük Ölçekli 3D Baskı</li>
+                <li>Sonlu Elemanlar Yöntemi</li>
+                <li>Çarpılma Analizi</li>
+              </ul>
+
+              <!-- YÖK Tez'e doğrudan yönlendiren form (JS'siz, sadece HTML) -->
+              <form
+                class="tez-formu"
+                action="https://tez.yok.gov.tr/UlusalTezMerkezi/SearchTez"
+                method="post"
+                target="_blank"
+              >
+                <input type="hidden" name="izin" value="0" />
+                <input type="hidden" name="tur" value="0" />
+                <input type="hidden" name="neden" value="772208" />
+                <input type="hidden" name="islem" value="1" />
+                <button type="submit" class="dugme dugme-ana">
+                  YÖK Tez Merkezi'nde Aç
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </button>
+                <a
+                  href="https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                  target="_blank"
+                  rel="noopener"
+                  class="tez-yedek-link"
+                >
+                  Açılmazsa: YÖK Tez'de <strong>772208</strong> ile arayın
+                </a>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="alt-bilgi">
