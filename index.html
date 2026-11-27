@@ -33,13 +33,99 @@
     <link href="css/style.css" rel="stylesheet" />
   </head>
   <body>
-    <header>
-      <!-- Adım 3: Üst menü buraya gelecek -->
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg ust-menu">
+        <div class="container">
+          <!-- Logo -->
+          <a class="navbar-brand logo" href="index.html">
+            <span class="logo-rozet">ET</span>
+            <span class="logo-yazi">
+              <small>Öğr. Gör.</small>
+              Engin TEK
+            </span>
+          </a>
+
+          <!-- Mobil menü butonu -->
+          <button
+            class="navbar-toggler menu-dugmesi"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#anaMenu"
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menüyü aç veya kapat"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <!-- Menü linkleri -->
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav ms-auto menu-listesi">
+              <li class="nav-item">
+                <a
+                  class="nav-link menu-linki aktif"
+                  aria-current="page"
+                  href="index.html"
+                  >Ana Sayfa</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="ozgecmis.html">Özgeçmiş</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="yayinlar.html">Yayınlar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="tezler-projeler.html"
+                  >Tezler &amp; Projeler</a
+                >
+              </li>
+
+              <!-- Açılır menü -->
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link menu-linki dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Dersler</a
+                >
+                <ul class="dropdown-menu dropdown-menu-end acilir-menu">
+                  <li>
+                    <a class="dropdown-item" href="dersler.html"
+                      ><i class="bi bi-calendar-week"></i> Ders Programı</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="ders-notlari.html"
+                      ><i class="bi bi-file-earmark-pdf"></i> Ders Notları</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="odevler.html"
+                      ><i class="bi bi-clipboard-check"></i> Ödevler</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="duyurular.html"
+                  >Duyurular</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link menu-linki" href="iletisim.html">İletişim</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
     </header>
 
     <main>
       <!-- Adım 4-7: Ana sayfa bölümleri buraya gelecek -->
-      <h1>Öğr. Gör. Engin TEK</h1>
     </main>
 
     <footer>

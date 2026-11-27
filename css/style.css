@@ -74,3 +74,158 @@ a {
 a:hover {
   color: var(--lacivert);
 }
+
+/* ----------------------------------------------------------
+   4. ÜST MENÜ
+   ---------------------------------------------------------- */
+.ust-menu {
+  /* Bootstrap'in menü renk değişkenlerini kendi renklerimizle değiştiriyoruz */
+  --bs-navbar-color: var(--metin);
+  --bs-navbar-hover-color: var(--lacivert);
+  --bs-navbar-active-color: var(--lacivert);
+
+  /* Buzlu cam efekti: yarı saydam beyaz zemin + arkayı bulanıklaştırma */
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cizgi);
+  padding-block: 0.9rem;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.logo-rozet {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
+  color: var(--beyaz);
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 14px rgba(11, 31, 58, 0.25);
+  transition: transform var(--gecis);
+}
+
+/* Logonun üzerine gelince rozet hafifçe döner */
+.logo:hover .logo-rozet {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.logo-yazi {
+  font-family: var(--yazi-baslik);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--lacivert);
+}
+
+.logo-yazi small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bakir);
+}
+
+/* Menü linkleri */
+.menu-listesi {
+  gap: 0.25rem;
+}
+
+.menu-linki {
+  position: relative;
+  font-weight: 500;
+}
+
+/* Linkin altındaki bakır çizgi.
+   :not(.dropdown-toggle) → Bootstrap açılır menü okunu ::after ile çiziyor,
+   onu bozmamak için "Dersler" linkini hariç tutuyoruz. */
+.menu-linki:not(.dropdown-toggle)::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: var(--bakir);
+  transform: scaleX(0); /* başta genişliği 0 */
+  transform-origin: left; /* soldan sağa açılsın */
+  transition: transform var(--gecis);
+}
+
+.menu-linki:hover::after,
+.menu-linki.aktif::after {
+  transform: scaleX(1); /* tam genişlik */
+}
+
+.menu-linki.aktif {
+  color: var(--lacivert);
+  font-weight: 600;
+}
+
+/* Açılır menü (Dersler) */
+.acilir-menu {
+  border: none;
+  border-radius: var(--kose);
+  box-shadow: var(--golge);
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.acilir-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis);
+}
+
+.acilir-menu .dropdown-item i {
+  color: var(--bakir);
+}
+
+.acilir-menu .dropdown-item:hover {
+  background-color: var(--kirik-beyaz);
+  color: var(--lacivert);
+}
+
+/* Mobil menü butonu */
+.menu-dugmesi {
+  border: none;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.8rem;
+  color: var(--lacivert);
+}
+
+.menu-dugmesi:focus {
+  box-shadow: none;
+}
+
+/* Mobilde (992px altı) */
+@media (max-width: 991.98px) {
+  .menu-listesi {
+    padding-top: 1rem;
+  }
+
+  .menu-linki::after {
+    display: none; /* mobilde alt çizgi yok */
+  }
+
+  .menu-linki.aktif {
+    color: var(--bakir);
+  }
+}
