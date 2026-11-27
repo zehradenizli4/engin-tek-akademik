@@ -1,0 +1,76 @@
+/* ==========================================================
+   Öğr. Gör. Engin TEK - Akademik Web Sitesi
+   OYG109 İleri CSS Dersi Projesi
+   Hazırlayan: Amine Zehra DENİZLİ
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. DEĞİŞKENLER
+   ---------------------------------------------------------- */
+:root {
+  /* Ana renkler */
+  --lacivert: #0b1f3a;
+  --lacivert-acik: #1e3a5f;
+  --kirik-beyaz: #f7f4ec;
+  --krem: #efeadd;
+  --beyaz: #ffffff;
+
+  /* Vurgu rengi */
+  --bakir: #c08a3e;
+  --bakir-acik: #e8c99a;
+
+  /* Metin renkleri */
+  --metin: #1f2633;
+  --metin-soluk: #5b6472;
+  --cizgi: #e2dccd;
+
+  /* Yazı tipleri */
+  --yazi-baslik: "Space Grotesk", "Segoe UI", sans-serif;
+  --yazi-govde: "Inter", "Segoe UI", sans-serif;
+
+  /* Köşe, gölge, geçiş */
+  --kose: 14px;
+  --golge: 0 10px 30px rgba(11, 31, 58, 0.08);
+  --gecis: 0.3s ease;
+}
+
+/* ----------------------------------------------------------
+   2. TEMEL AYARLAR
+   ---------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--beyaz);
+  color: var(--metin);
+  font-family: var(--yazi-govde);
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--bakir);
+  color: var(--beyaz);
+}
+
+/* ----------------------------------------------------------
+   3. BAŞLIKLAR VE LİNKLER
+   ---------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--yazi-baslik);
+  color: var(--lacivert);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--bakir);
+  transition: color var(--gecis);
+}
+
+a:hover {
+  color: var(--lacivert);
+}
