@@ -211,3 +211,214 @@
     grid-template-columns: 1fr;
   }
 }
+/* ----------------------------------------------------------
+   3. PROGRAM RENKLERİ
+   Bu class'lar sadece bir değişken tanımlar.
+   Çubuk da kart da bu değişkeni kullanır.
+   ---------------------------------------------------------- */
+.program-1505 {
+  --program-rengi: var(--bakir);
+}
+
+.program-1501 {
+  --program-rengi: var(--lacivert);
+}
+
+.program-1507 {
+  --program-rengi: var(--lacivert-acik);
+}
+
+/* ----------------------------------------------------------
+   4. PROJE TAKVİMİ (GANTT GRAFİĞİ)
+   ---------------------------------------------------------- */
+.gantt-karti {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--cizgi);
+  border-radius: 24px;
+  background-color: var(--beyaz);
+  box-shadow: var(--golge);
+}
+
+.gantt-baslik {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.gantt-baslik i {
+  color: var(--bakir);
+}
+
+/* Telefonda yana kaydırma */
+.gantt-kaydirma {
+  overflow-x: auto;
+}
+
+/* Ana ızgara: 1 etiket sütunu + 8 yıl sütunu (2016–2023) */
+.gantt {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) repeat(8, minmax(56px, 1fr));
+  min-width: 720px;
+}
+
+/* ⭐ SUBGRID: her satır kendi ızgarasını kurmaz,
+   ana ızgaranın sütunlarını kullanır. Böylece tüm satırlar hizalı kalır. */
+.gantt-satiri {
+  display: grid;
+  grid-column: 1 / -1; /* tüm sütunları kapla */
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: 0.85rem;
+  border-bottom: 1px dashed var(--cizgi);
+}
+
+.gantt-satiri:last-child {
+  border-bottom: none;
+}
+
+/* Yıllar satırı */
+.gantt-yillar {
+  padding-block: 0 0.75rem;
+  border-bottom: 2px solid var(--lacivert);
+}
+
+.gantt-yillar span {
+  font-family: var(--yazi-baslik);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--metin-soluk);
+}
+
+.gantt-etiket strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--lacivert);
+}
+
+.gantt-etiket small {
+  font-size: 0.78rem;
+  color: var(--metin-soluk);
+}
+
+/* ⭐ Çubuk: başlangıç ve bitiş yılından SÜTUN NUMARASI hesaplanıyor.
+   1. sütun etiket olduğu için 2016 → 2. sütun.
+   Başlangıç çizgisi = yıl − 2014, bitiş çizgisi = yıl − 2013 */
+.gantt-cubugu {
+  grid-column: calc(var(--baslangic) - 2014) / calc(var(--bitis) - 2013);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-inline: 4px;
+  border-radius: 999px;
+  background-color: var(--program-rengi);
+  box-shadow: 0 6px 14px rgba(11, 31, 58, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--beyaz);
+  transform-origin: left; /* soldan sağa uzasın */
+  animation: cubuk-uza 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--sira) * 0.2s + 0.2s);
+  transition: filter var(--gecis);
+}
+
+@keyframes cubuk-uza {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.gantt-cubugu:hover {
+  filter: brightness(1.15);
+}
+
+/* ----------------------------------------------------------
+   5. PROJE KARTLARI
+   ---------------------------------------------------------- */
+.proje-karti {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.75rem 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  background-color: var(--beyaz);
+  transition:
+    transform var(--gecis),
+    box-shadow var(--gecis);
+}
+
+/* Üstteki program renginde şerit */
+.proje-karti::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-color: var(--program-rengi);
+}
+
+.proje-karti:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--golge);
+}
+
+.proje-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.program-etiketi {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--program-rengi);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--beyaz);
+}
+
+.proje-yili {
+  font-family: var(--yazi-baslik);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--metin-soluk);
+}
+
+.proje-karti h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.proje-bilgileri {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.proje-bilgileri dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--metin-soluk);
+}
+
+.proje-bilgileri dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--lacivert);
+}
