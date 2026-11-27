@@ -229,3 +229,297 @@ a:hover {
     color: var(--bakir);
   }
 }
+
+/* ----------------------------------------------------------
+   5. ORTAK PARÇALAR: üst etiket ve butonlar
+   ---------------------------------------------------------- */
+
+/* Başlıkların üstündeki küçük, çizgili etiket */
+.ust-etiket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--yazi-baslik);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bakir);
+}
+
+.ust-etiket::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background-color: currentColor; /* yazı rengi neyse çizgi de o */
+}
+
+/* Butonlar */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--yazi-baslik);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--gecis),
+    color var(--gecis),
+    border-color var(--gecis),
+    transform var(--gecis);
+}
+
+.dugme:hover {
+  transform: translateY(-3px);
+}
+
+.dugme i {
+  transition: transform var(--gecis);
+}
+
+.dugme:hover i {
+  transform: translateX(4px); /* ok sağa kayar */
+}
+
+.dugme-ana {
+  background-color: var(--bakir);
+  color: var(--beyaz);
+}
+
+.dugme-ana:hover {
+  background-color: var(--beyaz);
+  color: var(--lacivert);
+}
+
+.dugme-cizgi {
+  border-color: var(--lacivert);
+  color: var(--lacivert);
+}
+
+.dugme-cizgi:hover {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+/* ----------------------------------------------------------
+   6. GİRİŞ ALANI (HERO)
+   ---------------------------------------------------------- */
+.giris {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+/* 3D yazıcı katmanları: yatay çizgiler yukarı doğru akar */
+.giris::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.05) 0 2px,
+    transparent 2px 14px
+  );
+  /* Çizgiler soldan sağa doğru belirginleşsin */
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  animation: katman-akisi 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Sağ üstte bakır ışıma */
+.giris::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(192, 138, 62, 0.35),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+@keyframes katman-akisi {
+  to {
+    background-position: 0 -140px; /* 14px'in katı → kesintisiz döngü */
+  }
+}
+
+/* İçerik, süslerin üstünde kalsın */
+.giris .container {
+  position: relative;
+  z-index: 1;
+}
+
+.giris .ust-etiket {
+  color: var(--bakir-acik);
+}
+
+.giris-baslik {
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  line-height: 1;
+  color: var(--beyaz);
+  margin-bottom: 1.5rem;
+}
+
+.giris-baslik small {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--bakir-acik);
+}
+
+.giris-metni {
+  max-width: 55ch;
+  margin-bottom: 1.75rem;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Araştırma alanı etiketleri */
+.etiket-listesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2.25rem;
+}
+
+.etiket-listesi li {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+}
+
+.giris-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Lacivert zemin üzerinde çerçeveli buton beyaz olsun */
+.giris .dugme-cizgi {
+  border-color: var(--beyaz);
+  color: var(--beyaz);
+}
+
+.giris .dugme-cizgi:hover {
+  background-color: var(--beyaz);
+  color: var(--lacivert);
+}
+
+/* Fotoğraf */
+.portre {
+  --portre-kose: 24px 120px 24px 24px; /* sağ üst köşe oval */
+  position: relative;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+/* Fotoğrafın arkasındaki kaydırılmış bakır çerçeve */
+.portre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--bakir);
+  border-radius: var(--portre-kose);
+  transform: translate(18px, 18px);
+}
+
+.portre-resmi {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5; /* her fotoğraf aynı oranda görünür */
+  object-fit: cover; /* fotoğraf ezilmeden kırpılır */
+  border-radius: var(--portre-kose);
+  background-color: var(--lacivert-acik);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Süzülen bilgi kartları */
+.yuzen-kart {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--kose);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--lacivert);
+  box-shadow: var(--golge);
+  font-size: 0.9rem;
+  animation: suzulme 4s ease-in-out infinite;
+}
+
+.yuzen-kart i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bakir);
+  color: var(--beyaz);
+  font-size: 1.1rem;
+}
+
+.yuzen-kart strong {
+  display: block;
+  font-family: var(--yazi-baslik);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.yuzen-kart-ust {
+  top: 10%;
+  left: -12%;
+}
+
+.yuzen-kart-alt {
+  bottom: 10%;
+  right: -10%;
+  animation-delay: -2s; /* iki kart farklı zamanda süzülsün */
+}
+
+@keyframes suzulme {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Küçük ekranda kartlar ekran dışına taşmasın */
+@media (max-width: 575.98px) {
+  .yuzen-kart-ust {
+    left: -4%;
+  }
+  .yuzen-kart-alt {
+    right: -4%;
+  }
+}
+
+/* ----------------------------------------------------------
+   ERİŞİLEBİLİRLİK: hareket istemeyenler için animasyonları kapat
+   (Bu blok her zaman dosyanın EN SONUNDA kalsın)
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
