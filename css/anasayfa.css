@@ -128,20 +128,11 @@
   margin-inline: auto;
 }
 
-/* Fotoğrafın arkasındaki kaydırılmış bakır çerçeve */
-.portre::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--bakir);
-  border-radius: var(--portre-kose);
-  transform: translate(18px, 18px);
-}
-
 .portre-resmi {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5; /* her fotoğraf aynı oranda görünür */
+  aspect-ratio: 1 / 1; /* fotoğraf kare, çerçeve de kare */
+  object-position: center top; /* kırpma olursa üstten hizala */
   object-fit: cover; /* fotoğraf ezilmeden kırpılır */
   border-radius: var(--portre-kose);
   background-color: var(--lacivert-acik);
