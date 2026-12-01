@@ -652,7 +652,7 @@
 }
 
 /* ----------------------------------------------------------
-   6. CV İNDİRME ALANI: dönen ışık halkalı kutu
+   6. CV İNDİRME: ince şerit, kenarında dönen ışık
    ---------------------------------------------------------- */
 
 /* Açıyı animasyonla değiştirebilmek için @property ile türünü tanımlıyoruz */
@@ -662,20 +662,17 @@
   inherits: false;
 }
 
-/* Dış kutu: aslında içi dolu, dönen bir renk çemberi.
-   padding: 2px kadarı kenarda görünür, gerisini iç kutu kapatır. */
+/* Dış kutu: dönen renk çemberi. padding: 1px kadarı kenarda ince ışık olarak görünür */
 .cv-alani {
-  margin-top: 2rem;
-  padding: 2px;
-  border-radius: 24px;
+  margin-top: 1.75rem;
+  padding: 1px;
+  border-radius: 14px;
   background: conic-gradient(
     from var(--aci),
-    var(--bakir),
-    transparent 25%,
-    transparent 50%,
-    var(--bakir-acik) 60%,
-    transparent 85%,
-    var(--bakir)
+    var(--cizgi),
+    var(--bakir) 15%,
+    var(--cizgi) 30%,
+    var(--cizgi)
   );
   animation: halka-don 6s linear infinite;
 }
@@ -686,54 +683,79 @@
   }
 }
 
-/* İç kutu */
+/* İç kutu: beyaz, tek satır */
 .cv-ic {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
-  color: rgba(255, 255, 255, 0.75);
+  gap: 0.75rem 1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 13px;
+  background-color: var(--beyaz);
 }
 
 .cv-ikon {
   flex: none;
-  font-size: 2.75rem;
+  font-size: 1.4rem;
   line-height: 1;
-  color: var(--bakir-acik);
+  color: var(--bakir);
 }
 
 .cv-metin {
-  flex: 1 1 300px; /* büyü, küçül, ama 300px'ten dar olma */
-}
-
-.cv-metin h2 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
-  color: var(--beyaz);
-}
-
-.cv-metin p {
+  flex: 1 1 260px;                   /* büyü, ama 260px'ten dar olma */
   margin: 0;
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
 }
 
-.cv-dugmeleri {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.cv-metin strong {
+  margin-right: 0.4rem;
+  font-family: var(--yazi-baslik);
+  font-size: 0.95rem;
+  color: var(--lacivert);
 }
 
-/* Lacivert zeminde çerçeveli buton beyaz olsun */
-.cv-alani .dugme-cizgi {
-  border-color: var(--beyaz);
+/* Küçük dolu buton */
+.cv-indir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--lacivert);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--beyaz);
+  text-decoration: none;
+  transition: background-color var(--gecis);
+}
+
+.cv-indir:hover {
+  background-color: var(--bakir);
   color: var(--beyaz);
 }
 
-.cv-alani .dugme-cizgi:hover {
-  background-color: var(--beyaz);
+/* Sade link */
+.cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--lacivert);
+  text-decoration: none;
+}
+
+.cv-link i {
+  transition: transform var(--gecis);
+}
+
+.cv-link:hover {
+  color: var(--bakir);
+}
+
+.cv-link:hover i {
+  transform: translate(2px, -2px);
 }
 /* ----------------------------------------------------------
    7. SEKTÖR DENEYİMİ: sade zaman listesi
