@@ -2,15 +2,15 @@
    ANA SAYFA - sadece index.html'de kullanılır
    ========================================================== */
 /* ----------------------------------------------------------
-   6. GİRİŞ ALANI (HERO)
+   6. GİRİŞ ALANI (HERO) - küçültülmüş
    ---------------------------------------------------------- */
 .giris {
   position: relative;
   overflow: hidden;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: calc(clamp(2.5rem, 5vw, 4rem) + 2rem);
   background-color: var(--lacivert);
   color: var(--beyaz);
-  padding-top: clamp(4rem, 8vw, 7rem);
-  padding-bottom: calc(clamp(4rem, 8vw, 7rem) + 3rem);
 }
 
 /* 3D yazıcı katmanları: yatay çizgiler yukarı doğru akar */
@@ -20,10 +20,9 @@
   inset: 0;
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.05) 0 2px,
+    rgba(255, 255, 255, 0.04) 0 2px,
     transparent 2px 14px
   );
-  /* Çizgiler soldan sağa doğru belirginleşsin */
   mask-image: linear-gradient(90deg, transparent, #000 70%);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
   animation: katman-akisi 6s linear infinite;
@@ -34,13 +33,13 @@
 .giris::after {
   content: "";
   position: absolute;
-  top: -20%;
+  top: -30%;
   right: -10%;
-  width: 600px;
-  height: 600px;
+  width: 500px;
+  height: 500px;
   background: radial-gradient(
     circle,
-    rgba(192, 138, 62, 0.35),
+    rgba(192, 138, 62, 0.28),
     transparent 65%
   );
   pointer-events: none;
@@ -48,68 +47,76 @@
 
 @keyframes katman-akisi {
   to {
-    background-position: 0 -140px; /* 14px'in katı → kesintisiz döngü */
+    background-position: 0 -140px;
   }
 }
 
-/* İçerik, süslerin üstünde kalsın */
 .giris .container {
   position: relative;
   z-index: 1;
 }
 
 .giris .ust-etiket {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
   color: var(--bakir-acik);
 }
 
+/* İsim: eskisinden çok daha küçük */
 .giris-baslik {
-  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
-  line-height: 1;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  line-height: 1.05;
   color: var(--beyaz);
-  margin-bottom: 1.5rem;
 }
 
 .giris-baslik small {
   display: block;
-  margin-bottom: 0.75rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--bakir-acik);
 }
 
 .giris-metni {
-  max-width: 55ch;
-  margin-bottom: 1.75rem;
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.75);
+  max-width: 52ch;
+  margin-bottom: 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* Araştırma alanı etiketleri */
+/* Araştırma alanı etiketleri: daha küçük */
 .etiket-listesi {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
   padding: 0;
-  margin-bottom: 2.25rem;
+  list-style: none;
 }
 
 .etiket-listesi li {
-  padding: 0.4rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.05);
-  font-size: 0.9rem;
+  font-size: 0.78rem;
 }
 
 .giris-dugmeleri {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-/* Lacivert zemin üzerinde çerçeveli buton beyaz olsun */
+/* Hero'daki butonlar bir boy küçük */
+.giris .dugme {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+}
+
 .giris .dugme-cizgi {
   border-color: var(--beyaz);
   color: var(--beyaz);
@@ -120,82 +127,175 @@
   color: var(--lacivert);
 }
 
-/* Fotoğraf */
-.portre {
-  --portre-kose: 24px 120px 24px 24px; /* sağ üst köşe oval */
+/* ----------------------------------------------------------
+   6b. KENDİNİ ÇİZEN TEKNİK RESİM (SVG + CSS)
+   ---------------------------------------------------------- */
+.teknik-cizim {
   position: relative;
-  max-width: 400px;
-  margin-inline: auto;
+  max-width: 420px;
+  margin: 0 0 0 auto; /* sağa yasla */
+  padding: 1.25rem 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  /* Yarı saydam zemin + ince kareli çizim kâğıdı */
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
-.portre-resmi {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* fotoğraf kare, çerçeve de kare */
-  object-position: center top; /* kırpma olursa üstten hizala */
-  object-fit: cover; /* fotoğraf ezilmeden kırpılır */
-  border-radius: var(--portre-kose);
-  background-color: var(--lacivert-acik);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-}
-
-/* Süzülen bilgi kartları */
-.yuzen-kart {
+/* Çizici (plotter) gibi yukarıdan aşağı geçen tarama çizgisi */
+.teknik-cizim::after {
+  content: "";
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--kose);
-  background-color: rgba(255, 255, 255, 0.95);
-  color: var(--lacivert);
-  box-shadow: var(--golge);
-  font-size: 0.9rem;
-  animation: suzulme 4s ease-in-out infinite;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bakir), transparent);
+  box-shadow: 0 0 12px var(--bakir);
+  opacity: 0;
+  animation: tarama 4s ease-in-out 2.6s infinite;
+  pointer-events: none;
 }
 
-.yuzen-kart i {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: var(--bakir);
-  color: var(--beyaz);
-  font-size: 1.1rem;
+@keyframes tarama {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
-.yuzen-kart strong {
+.cizim-svg {
   display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* SVG içindeki tüm şekiller içi boş */
+.cizim-svg * {
+  fill: none;
+}
+
+/* ⭐ GÖRÜNEN KENARLAR: kendini çizen çizgi
+   pathLength="1" → çizginin boyu 1 kabul edilir.
+   dasharray 1: tek parça çizgi, dashoffset 1: tamamen gizli.
+   dashoffset 0'a inince çizgi baştan sona çizilmiş olur. */
+.c-cizgi {
+  stroke: var(--bakir-acik);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ciz 1.4s ease-out forwards;
+  animation-delay: var(--s, 0s);
+}
+
+@keyframes ciz {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* EKSEN ÇİZGİLERİ: teknik resimdeki "çizgi - nokta" */
+.c-eksen {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 14 4 2 4; /* uzun çizgi, boşluk, nokta, boşluk */
+  opacity: 0;
+  animation: belir 0.8s ease forwards;
+  animation-delay: var(--s, 0s);
+}
+
+/* GİZLİ KENARLAR: kesik çizgi */
+.c-gizli {
+  stroke: var(--bakir-acik);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  opacity: 0;
+  animation: belir 0.8s ease forwards;
+  animation-delay: var(--s, 0s);
+}
+
+/* ÖLÇÜ ÇİZGİLERİ */
+.c-olcu {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1;
+  opacity: 0;
+  animation: belir 0.6s ease forwards;
+  animation-delay: var(--s, 0s);
+}
+
+/* Ok uçları ve yazılar dolu olmalı (üstteki fill:none'u ezer) */
+.cizim-svg .c-ok {
+  fill: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  animation: belir 0.6s ease forwards;
+  animation-delay: var(--s, 0s);
+}
+
+.cizim-svg .c-yazi {
+  fill: var(--beyaz);
   font-family: var(--yazi-baslik);
-  font-size: 1.3rem;
-  line-height: 1;
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle; /* yazıyı x noktasına ortala */
+  opacity: 0;
+  animation: belir 0.6s ease forwards;
+  animation-delay: var(--s, 0s);
 }
 
-.yuzen-kart-ust {
-  top: 10%;
-  left: -12%;
-}
-
-.yuzen-kart-alt {
-  bottom: 10%;
-  right: -10%;
-  animation-delay: -2s; /* iki kart farklı zamanda süzülsün */
-}
-
-@keyframes suzulme {
-  50% {
-    transform: translateY(-10px);
+@keyframes belir {
+  to {
+    opacity: 1;
   }
 }
 
-/* Küçük ekranda kartlar ekran dışına taşmasın */
-@media (max-width: 575.98px) {
-  .yuzen-kart-ust {
-    left: -4%;
-  }
-  .yuzen-kart-alt {
-    right: -4%;
+/* Teknik resim anteti */
+.antet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.75rem -1.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.antet span {
+  padding: 0.55rem 0.9rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.antet span:first-child {
+  border-left: none;
+}
+
+.antet b {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bakir-acik);
+}
+
+/* Tablet ve telefonda çizim ortalansın */
+@media (max-width: 991.98px) {
+  .teknik-cizim {
+    margin-inline: auto;
   }
 }
 
