@@ -8,7 +8,7 @@
   position: relative;
   overflow: hidden;
   padding-top: clamp(2.5rem, 5vw, 4rem);
-  padding-bottom: calc(clamp(2.5rem, 5vw, 4rem) + 2rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
   background-color: var(--lacivert);
   color: var(--beyaz);
 }
@@ -300,7 +300,7 @@
 }
 
 /* ----------------------------------------------------------
-   7. METRİK KARTLARI
+   7. METRİK ŞERİDİ (hero'nun içinde, küçük)
    ---------------------------------------------------------- */
 
 /* CSS ile sayaç: @property, değişkene "tam sayı" türü verir.
@@ -311,79 +311,58 @@
   inherits: false;
 }
 
-.metrikler {
-  position: relative;
-  z-index: 2;
-  margin-top: -3rem; /* lacivert alanın üstüne taşır */
-}
-
-.metrik-karti {
-  position: relative;
-  height: 100%;
-  padding: 1.75rem 1.5rem;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--kose);
-  background-color: var(--beyaz);
-  box-shadow: var(--golge);
-  overflow: hidden;
-  transition:
-    transform var(--gecis),
-    box-shadow var(--gecis);
-}
-
-/* Kartın üstündeki bakır çizgi: üzerine gelince açılır */
-.metrik-karti::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background-color: var(--bakir);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--gecis);
-}
-
-.metrik-karti:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(11, 31, 58, 0.14);
-}
-
-.metrik-karti:hover::before {
-  transform: scaleX(1);
-}
-
-.metrik-ikon {
+.metrik-seridi {
   display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 1rem;
-  border-radius: 12px;
-  background-color: var(--kirik-beyaz);
-  color: var(--bakir);
-  font-size: 1.4rem;
-  transition:
-    background-color var(--gecis),
-    color var(--gecis);
+  grid-template-columns: repeat(4, 1fr);
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  list-style: none;
 }
 
-.metrik-karti:hover .metrik-ikon {
-  background-color: var(--lacivert);
-  color: var(--beyaz);
+.metrik-seridi li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color var(--gecis);
+}
+
+.metrik-seridi li:first-child {
+  border-left: none;
+}
+
+.metrik-seridi li:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.metrik-seridi i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: rgba(192, 138, 62, 0.18);
+  font-size: 1.05rem;
+  color: var(--bakir-acik);
 }
 
 /* Sayaç */
 .metrik-sayi {
-  display: block;
   font-family: var(--yazi-baslik);
-  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--lacivert);
-  animation: say 2s ease-out forwards;
-  counter-reset: sayac var(--sayi); /* --sayi değerini bir sayaca aktar */
+  color: var(--beyaz);
+  animation: say 2s ease-out 0.3s both;
+  counter-reset: sayac var(--sayi); /* --sayi değerini sayaca aktar */
 }
 
 .metrik-sayi::after {
@@ -391,21 +370,39 @@
 }
 
 @keyframes say {
+  from {
+    --sayi: 0;
+  }
   to {
-    --sayi: var(--hedef); /* 0'dan hedef sayıya kadar artır */
+    --sayi: var(--hedef); /* li'den miras gelen hedef sayı */
   }
 }
 
 .metrik-adi {
-  margin: 0.5rem 0 0;
-  font-weight: 600;
-  color: var(--metin);
+  font-size: 0.85rem;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.metrik-kaynak {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--metin-soluk);
+.metrik-adi small {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Telefon ve küçük tablette 2 × 2 */
+@media (max-width: 767.98px) {
+  .metrik-seridi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metrik-seridi li:nth-child(3) {
+    border-left: none;
+  }
+
+  .metrik-seridi li:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
 }
 
 /* ----------------------------------------------------------
