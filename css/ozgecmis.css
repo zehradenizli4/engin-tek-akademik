@@ -5,12 +5,12 @@
    1. BİYOGRAFİ
    ---------------------------------------------------------- */
 .biyografi-baslik {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
 .biyografi-metni p {
-  font-size: 1.08rem;
+  font-size: 0.95rem;
   color: var(--metin);
 }
 
@@ -19,7 +19,7 @@
   float: left;
   margin: 0.35rem 0.6rem 0 0;
   font-family: var(--yazi-baslik);
-  font-size: 4rem;
+  font-size: 3rem;
   font-weight: 700;
   line-height: 0.8;
   color: var(--bakir);
@@ -29,8 +29,8 @@
 .biyografi-vurgu {
   display: flex;
   gap: 1rem;
-  margin: 2rem 0;
-  padding: 1.5rem 1.75rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
   border-left: 4px solid var(--bakir);
   border-radius: 0 var(--kose) var(--kose) 0;
   background-color: var(--kirik-beyaz);
@@ -38,14 +38,14 @@
 
 .biyografi-vurgu i {
   flex: none;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: var(--bakir);
 }
 
 .biyografi-vurgu p {
   margin: 0;
   font-family: var(--yazi-baslik);
-  font-size: 1.15rem;
+  font-size: 0.98rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--lacivert);
@@ -65,10 +65,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.35rem 0.8rem;
   border: 1px solid var(--cizgi);
   border-radius: 999px;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -91,15 +91,15 @@
 
 /* Üst kısım: lacivert şerit ve ortada fotoğraf */
 .kunye-ust {
-  padding: 0 1.5rem 1.5rem;
+  padding: 0 1.25rem 1rem;
   text-align: center;
   /* Üstten 70px lacivert, sonrası beyaz: tek gradient ile iki renk */
-  background: linear-gradient(var(--lacivert) 70px, var(--beyaz) 70px);
+  background: linear-gradient(var(--lacivert) 56px, var(--beyaz) 56px);
 }
 
 .kunye-foto {
-  width: 112px;
-  height: 112px;
+  width: 84px;
+  height: 84px;
   margin-top: 14px;
   border: 4px solid var(--beyaz);
   border-radius: 50%;
@@ -112,13 +112,13 @@
 }
 
 .kunye-ust h3 {
-  margin: 1rem 0 0.25rem;
-  font-size: 1.4rem;
+  margin: 0.6rem 0 0.15rem;
+  font-size: 1.15rem;
 }
 
 .kunye-ust p {
   margin: 0 auto;
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -128,16 +128,16 @@
 /* Tanım listesi: başlık ve değer alt alta */
 .kunye-listesi {
   margin: 0;
-  padding: 0 1.75rem;
+  padding: 0 1.25rem;
 }
 
 .kunye-listesi dt {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-top: 1rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--cizgi);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -149,7 +149,7 @@
 }
 
 .kunye-listesi dd {
-  margin: 0.25rem 0 1rem;
+  margin: 0.15rem 0 0.6rem;
   font-weight: 500;
   color: var(--lacivert);
   overflow-wrap: anywhere; /* uzun e-posta taşmasın */
@@ -167,7 +167,7 @@
 /* Akademik profiller */
 .profil-baslik {
   margin: 0;
-  padding: 1.25rem 1.75rem 0.75rem;
+  padding: 0.85rem 1.25rem 0.5rem;
   border-top: 1px solid var(--cizgi);
   font-size: 0.8rem;
   letter-spacing: 0.1em;
@@ -178,8 +178,8 @@
 .profil-linkleri {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* 2 sütunlu ızgara */
-  gap: 0.6rem;
-  padding: 0 1.75rem 1.75rem;
+  gap: 0.45rem;
+  padding: 0 1.25rem 1.25rem;
 }
 
 .profil-linkleri a {
@@ -187,10 +187,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem;
+  padding: 0.45rem;
   border: 1px solid var(--cizgi);
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--lacivert);
   text-decoration: none;
@@ -221,72 +221,70 @@
   }
 }
 /* ----------------------------------------------------------
-   3. EĞİTİM ZAMAN ÇİZELGESİ
+   3. EĞİTİM: YATAY METRO HATTI
    ---------------------------------------------------------- */
-.zaman-cizelgesi {
+.metro-hatti {
   position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);  /* 5 durak yan yana */
+  gap: 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Ortadaki dikey çizgi */
-.zaman-cizelgesi::before {
+/* Hat: ilk duraktan son durağa uzanan kalın çizgi.
+   5 eşit sütunun ortaları %10 ve %90'da olduğu için oradan başlayıp bitiyor */
+.metro-hatti::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background: linear-gradient(var(--bakir), var(--lacivert));
-  transform: translateX(-50%);
+  top: 2.05rem;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--bakir), var(--lacivert));
 }
 
-/* Her öğe genişliğin yarısını kaplar */
-.zaman-ogesi {
+.durak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.durak-yili {
+  height: 1.3rem;
+  font-family: var(--yazi-baslik);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bakir);
+}
+
+/* İstasyon noktası */
+.durak-noktasi {
   position: relative;
-  width: 50%;
-  padding: 0 3rem 3rem 0; /* sağda çizgiye boşluk */
-}
-
-/* Çift sıradakiler (2., 4.) sağ tarafa geçer */
-.zaman-ogesi:nth-child(even) {
-  margin-left: 50%;
-  padding: 0 0 3rem 3rem;
-}
-
-/* Çizgi üzerindeki nokta */
-.zaman-noktasi {
-  position: absolute;
   z-index: 1;
-  top: 1.75rem;
-  right: -11px;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
+  margin: 0.25rem 0 0.9rem;
   border: 4px solid var(--bakir);
   border-radius: 50%;
   background-color: var(--beyaz);
   transition:
     background-color var(--gecis),
-    transform var(--gecis);
+    scale var(--gecis);
 }
 
-.zaman-ogesi:nth-child(even) .zaman-noktasi {
-  right: auto;
-  left: -11px;
-}
-
-/* Karta gelince noktası dolar ve büyür */
-.zaman-ogesi:hover .zaman-noktasi {
+.durak:hover .durak-noktasi {
   background-color: var(--bakir);
-  transform: scale(1.25);
+  scale: 1.25;
 }
 
-/* Kart */
-.zaman-karti {
-  position: relative;
-  padding: 1.75rem;
+.durak-karti {
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 0.75rem;
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   background-color: var(--beyaz);
@@ -296,67 +294,37 @@
     border-color var(--gecis);
 }
 
-/* Kartın çizgiye bakan ok ucu: döndürülmüş küçük kare */
-.zaman-karti::before {
-  content: "";
-  position: absolute;
-  top: 2rem;
-  right: -8px;
-  width: 14px;
-  height: 14px;
-  border-top: 1px solid var(--cizgi);
-  border-right: 1px solid var(--cizgi);
-  background-color: inherit;
-  transform: rotate(45deg);
-}
-
-.zaman-ogesi:nth-child(even) .zaman-karti::before {
-  right: auto;
-  left: -8px;
-  transform: rotate(-135deg); /* ok ucu sola baksın */
-}
-
-.zaman-ogesi:hover .zaman-karti {
-  transform: translateY(-4px);
+.durak:hover .durak-karti {
+  transform: translateY(-3px);
   border-color: var(--bakir);
 }
 
-.zaman-yili {
-  display: inline-block;
-  margin-bottom: 1rem;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  background-color: var(--lacivert);
-  font-family: var(--yazi-baslik);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--beyaz);
-}
-
 .derece-etiketi {
-  margin-left: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bakir);
 }
 
-.zaman-karti h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.25rem;
+.durak-karti h3 {
+  margin: 0.3rem 0 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
 }
 
-.zaman-bolum {
-  margin-bottom: 0.75rem;
+.durak-karti p {
+  margin: 0 auto 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
   color: var(--metin-soluk);
 }
 
 .zaman-yer {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.85rem;
+  gap: 0.3rem;
+  font-size: 0.75rem;
   color: var(--metin-soluk);
 }
 
@@ -364,127 +332,116 @@
   color: var(--bakir);
 }
 
-/* Vurgulu kart (yüksek lisans) */
-.zaman-ogesi-vurgu .zaman-karti {
+/* Vurgulu durak (yüksek lisans) */
+.durak-vurgu .durak-karti {
   border-color: var(--bakir);
 }
 
-.zaman-ogesi-vurgu .zaman-noktasi {
+.durak-vurgu .durak-noktasi {
   background-color: var(--bakir);
 }
 
-/* Tez kutusu */
-.tez-kutusu {
-  margin-top: 1.25rem;
-  padding: 1.25rem;
-  border-radius: 12px;
-  background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.9rem;
-}
-
-.tez-etiketi {
-  display: inline-flex;
+.durak-tez {
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--cizgi);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bakir-acik);
-}
-
-.tez-adi {
-  margin: 0.6rem 0;
-  font-family: var(--yazi-baslik);
-  font-size: 1.05rem;
-  font-style: italic;
-  line-height: 1.4;
-  color: var(--beyaz);
-}
-
-.tez-bilgi {
-  margin-bottom: 0.75rem;
-}
-
-.tez-bilgi strong {
-  color: var(--bakir-acik);
-}
-
-.tez-linki {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 600;
-  color: var(--bakir-acik);
+  color: var(--lacivert);
   text-decoration: none;
 }
 
-.tez-linki:hover {
-  color: var(--beyaz);
+.durak-tez:hover {
+  color: var(--bakir);
 }
 
-/* Kaydırınca kartların süzülerek belirmesi (scroll-driven animation).
-   @supports: sadece bu özelliği destekleyen tarayıcılarda çalışır,
-   desteklemeyenlerde kartlar normal görünür. */
+/* Kaydırınca durakların sırayla belirmesi (scroll-driven animation) */
 @supports (animation-timeline: view()) {
-  .zaman-karti {
-    animation: zaman-belir linear both;
-    animation-timeline: view(); /* zaman yerine kaydırmaya bağlı */
-    animation-range: entry 0% cover 30%; /* ekrana girerken oynasın */
+  .durak-karti {
+    animation: durak-belir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
   }
 
-  @keyframes zaman-belir {
+  @keyframes durak-belir {
     from {
       opacity: 0;
-      translate: 0 50px;
+      translate: 0 30px;
     }
   }
 }
 
-/* Telefonda: çizgi sola, kartlar tek sütun */
-@media (max-width: 767.98px) {
-  .zaman-cizelgesi::before {
-    left: 11px;
+/* Tablet: hat dikey, duraklar alt alta */
+@media (max-width: 991.98px) {
+  .metro-hatti {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
-  .zaman-ogesi,
-  .zaman-ogesi:nth-child(even) {
-    width: 100%;
-    margin-left: 0;
-    padding: 0 0 2rem 3rem;
-  }
-
-  .zaman-noktasi,
-  .zaman-ogesi:nth-child(even) .zaman-noktasi {
+  .metro-hatti::before {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 8px;
     right: auto;
-    left: 0;
+    width: 4px;
+    height: auto;
+    background: linear-gradient(var(--bakir), var(--lacivert));
   }
 
-  .zaman-karti::before,
-  .zaman-ogesi:nth-child(even) .zaman-karti::before {
-    right: auto;
-    left: -8px;
-    transform: rotate(-135deg);
+  /* Nokta solda, yıl ve kart sağda */
+  .durak {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    grid-template-areas:
+      "nokta yil"
+      "nokta kart";
+    column-gap: 1rem;
+    align-items: start;
+    text-align: left;
+  }
+
+  .durak-yili {
+    grid-area: yil;
+  }
+
+  .durak-noktasi {
+    grid-area: nokta;
+    margin: 0;
+  }
+
+  .durak-karti {
+    grid-area: kart;
+  }
+
+  .durak-karti p {
+    margin-inline: 0;
+  }
+
+  .durak-tez {
+    justify-content: flex-start;
   }
 }
 /* ----------------------------------------------------------
    4. AKADEMİK GÖREVLER VE SEKTÖR DENEYİMİ
    ---------------------------------------------------------- */
 .sutun-basligi {
-  margin-bottom: 1.75rem;
-  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  margin-bottom: 1rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
 }
 
 .deneyim-listesi {
   display: grid;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .deneyim-karti {
   display: flex;
-  gap: 1.25rem;
-  padding: 1.5rem;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   background-color: var(--beyaz);
@@ -503,11 +460,11 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
   background-color: var(--kirik-beyaz);
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   color: var(--lacivert);
   transition:
     background-color var(--gecis),
@@ -524,19 +481,19 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.2rem;
 }
 
 .deneyim-tarihi {
   font-family: var(--yazi-baslik);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--bakir);
 }
 
 .deneyim-karti h3 {
   margin-bottom: 0.25rem;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1.35;
 }
 
@@ -548,7 +505,7 @@
 
 .deneyim-birim {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   color: var(--metin-soluk);
 }
 
@@ -632,7 +589,7 @@
    ---------------------------------------------------------- */
 .yetkinlik-grubu {
   height: 100%;
-  padding: 1.75rem;
+  padding: 1.2rem;
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   background-color: var(--beyaz);
@@ -643,42 +600,42 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--cizgi);
 }
 
 .yetkinlik-baslik i {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--bakir), var(--bakir-acik));
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: var(--beyaz);
 }
 
 .yetkinlik-baslik h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 
 .yetkinlik-etiketleri {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .yetkinlik-etiketleri li {
-  padding: 0.4rem 0.9rem;
+  padding: 0.28rem 0.7rem;
   border: 1px solid var(--cizgi);
   border-radius: 999px;
   background-color: var(--kirik-beyaz);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--lacivert);
   cursor: default;
@@ -708,7 +665,7 @@
 /* Dış kutu: aslında içi dolu, dönen bir renk çemberi.
    padding: 2px kadarı kenarda görünür, gerisini iç kutu kapatır. */
 .cv-alani {
-  margin-top: 4rem;
+  margin-top: 2rem;
   padding: 2px;
   border-radius: 24px;
   background: conic-gradient(
@@ -734,8 +691,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2rem;
-  padding: clamp(2rem, 4vw, 3rem);
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
   border-radius: 22px;
   background: linear-gradient(135deg, var(--lacivert), var(--lacivert-acik));
   color: rgba(255, 255, 255, 0.75);
@@ -743,7 +700,7 @@
 
 .cv-ikon {
   flex: none;
-  font-size: 4rem;
+  font-size: 2.75rem;
   line-height: 1;
   color: var(--bakir-acik);
 }
@@ -754,7 +711,7 @@
 
 .cv-metin h2 {
   margin-bottom: 0.5rem;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
   color: var(--beyaz);
 }
 

@@ -233,7 +233,7 @@ a:hover {
 .sayfa-bandi {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  padding-block: clamp(2rem, 4vw, 3rem);
   background-color: var(--lacivert);
   color: rgba(255, 255, 255, 0.75);
 }
@@ -268,15 +268,15 @@ a:hover {
 }
 
 .sayfa-bandi h1 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(2.5rem, 1.6rem + 3.5vw, 4rem);
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.5rem);
   color: var(--beyaz);
 }
 
 .sayfa-bandi p {
   max-width: 50ch;
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 0.95rem;
 }
 
 .sayfa-bandi-ikon {
@@ -284,7 +284,7 @@ a:hover {
   top: 50%;
   right: 0;
   transform: translateY(-50%) rotate(-8deg);
-  font-size: clamp(6rem, 15vw, 11rem);
+  font-size: clamp(4rem, 9vw, 7rem);
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(232, 201, 154, 0.35);
@@ -295,8 +295,8 @@ a:hover {
   --bs-breadcrumb-divider: "›";
   --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.4);
   --bs-breadcrumb-item-active-color: var(--bakir-acik);
-  margin-bottom: 1.25rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
 }
 
 .yol-haritasi a {
@@ -320,7 +320,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 2rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -329,18 +329,18 @@ a:hover {
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.4rem 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   background-color: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .bant-istatistikleri strong {
   font-family: var(--yazi-baslik);
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   line-height: 1;
   color: var(--bakir-acik);
 }
