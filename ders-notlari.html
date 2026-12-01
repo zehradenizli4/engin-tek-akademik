@@ -147,184 +147,167 @@
           <i class="bi bi-file-earmark-pdf sayfa-bandi-ikon" aria-hidden="true"></i>
         </div>
       </section>
-            <!-- DERS NOTLARI -->
+      <!-- DERS NOTLARI: iki sütunlu doküman kütüphanesi -->
       <section class="bolum">
         <div class="container">
+          <div class="row g-4 kutuphane">
 
-          <!-- Hızlı geçiş menüsü -->
-          <nav class="ders-gecis" aria-label="Derslere hızlı geçiş">
-            <a href="#mrk109"><span class="sinif-1">MRK109</span> Teknik Resim <small>1</small></a>
-            <a href="#mrk107"><span class="sinif-1">MRK107</span> Fizik <small>1</small></a>
-            <a href="#mrk201"><span class="sinif-2">MRK201</span> Makine Resmi II <small>3</small></a>
-          </nav>
+            <!-- SOL: yapışkan kenar menü -->
+            <div class="col-lg-3">
+              <aside class="yan-menu">
+                <h2 class="yan-baslik">Dersler</h2>
+                <nav aria-label="Derslere hızlı geçiş">
+                  <a href="#mrk109">
+                    <span class="grup-kodu sinif-1">MRK109</span>
+                    <span class="yan-ad">Teknik Resim</span>
+                    <small>1</small>
+                  </a>
+                  <a href="#mrk107">
+                    <span class="grup-kodu sinif-1">MRK107</span>
+                    <span class="yan-ad">Bilimsel İlkeler</span>
+                    <small>1</small>
+                  </a>
+                  <a href="#mrk201">
+                    <span class="grup-kodu sinif-2">MRK201</span>
+                    <span class="yan-ad">Makine Resmi II</span>
+                    <small>3</small>
+                  </a>
+                </nav>
 
-          <!-- ========== MRK109 ========== -->
-          <div class="not-grubu" id="mrk109">
-            <div class="not-grubu-baslik">
-              <span class="grup-kodu sinif-1">MRK109</span>
-              <div>
-                <h2>Teknik Resim</h2>
-                <small>1. Sınıf · 1 doküman</small>
-              </div>
+                <ul class="ozet-kutusu">
+                  <li><strong>5</strong> PDF</li>
+                  <li><strong>3</strong> Ders</li>
+                  <li><strong>35</strong> MB</li>
+                </ul>
+
+                <div class="yakinda-kutusu">
+                  <h3><i class="bi bi-hourglass-split"></i> Yakında</h3>
+                  <p>Bu derslerin notları henüz eklenmedi.</p>
+                  <ul>
+                    <li><span class="grup-kodu sinif-2">MRK205</span> Bilgisayar Destekli Çizim II</li>
+                    <li><span class="grup-kodu sinif-2">MRK207</span> Bilgisayar Destekli Üretim</li>
+                    <li><span class="grup-kodu sinif-2">MRK255</span> İleri İmalat Yöntemleri</li>
+                  </ul>
+                </div>
+              </aside>
             </div>
 
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-              <div class="col">
-                <article class="pdf-karti">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>Teknik Resim Ders Notları</h3>
-                    <p class="pdf-meta">
-                      <span><i class="bi bi-calendar3"></i> 2025</span>
-                      <span><i class="bi bi-hdd"></i> 20,1 MB</span>
-                      <span class="buyuk-dosya">Büyük dosya</span>
-                    </p>
-                    <div class="pdf-dugmeleri">
-                      <a href="pdf/teknik-resim-2025.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule">
-                        <i class="bi bi-eye"></i> Görüntüle
-                      </a>
-                      <a href="pdf/teknik-resim-2025.pdf" download class="pdf-dugmesi pdf-indir">
-                        <i class="bi bi-download"></i> İndir
-                      </a>
+            <!-- SAĞ: her ders bir kart, PDF'ler tam genişlikte satır -->
+            <div class="col-lg-9">
+
+              <!-- ========== MRK109 ========== -->
+              <article class="ders-dosyasi" id="mrk109">
+                <header class="dosya-ust sinif-1">
+                  <span class="grup-kodu">MRK109</span>
+                  <h2>Teknik Resim</h2>
+                  <small>1. Sınıf · 1 doküman</small>
+                </header>
+                <ul class="pdf-satirlari">
+                  <li class="pdf-satiri">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>Teknik Resim Ders Notları</h3>
+                      <p class="pdf-meta">
+                        <span><i class="bi bi-calendar3"></i> 2025</span>
+                        <span><i class="bi bi-hdd"></i> 20,1 MB</span>
+                        <span class="buyuk-dosya">Büyük dosya</span>
+                      </p>
                     </div>
-                  </div>
-                </article>
-              </div>
+                    <div class="pdf-dugmeleri">
+                      <a href="pdf/teknik-resim-2025.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule"><i class="bi bi-eye"></i> Görüntüle</a>
+                      <a href="pdf/teknik-resim-2025.pdf" download class="pdf-dugmesi pdf-indir"><i class="bi bi-download"></i> İndir</a>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- ========== MRK107 ========== -->
+              <article class="ders-dosyasi" id="mrk107">
+                <header class="dosya-ust sinif-1">
+                  <span class="grup-kodu">MRK107</span>
+                  <h2>Teknolojinin Bilimsel İlkeleri</h2>
+                  <small>1. Sınıf · 1 doküman</small>
+                </header>
+                <ul class="pdf-satirlari">
+                  <li class="pdf-satiri">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>Meslek Yüksekokulları için Fizik</h3>
+                      <p class="pdf-meta">
+                        <span><i class="bi bi-book"></i> Ders kitabı</span>
+                        <span><i class="bi bi-hdd"></i> 4,9 MB</span>
+                      </p>
+                    </div>
+                    <div class="pdf-dugmeleri">
+                      <a href="pdf/myo-fizik.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule"><i class="bi bi-eye"></i> Görüntüle</a>
+                      <a href="pdf/myo-fizik.pdf" download class="pdf-dugmesi pdf-indir"><i class="bi bi-download"></i> İndir</a>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- ========== MRK201 ========== -->
+              <article class="ders-dosyasi" id="mrk201">
+                <header class="dosya-ust sinif-2">
+                  <span class="grup-kodu">MRK201</span>
+                  <h2>Makine Resmi II</h2>
+                  <small>2. Sınıf · 3 doküman</small>
+                </header>
+                <ul class="pdf-satirlari">
+                  <li class="pdf-satiri">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>3. Konu: Vida ve Cıvata</h3>
+                      <p class="pdf-meta">
+                        <span><i class="bi bi-bookmark"></i> Konu 3</span>
+                        <span><i class="bi bi-hdd"></i> 3,8 MB</span>
+                      </p>
+                    </div>
+                    <div class="pdf-dugmeleri">
+                      <a href="pdf/03-vida-civata.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule"><i class="bi bi-eye"></i> Görüntüle</a>
+                      <a href="pdf/03-vida-civata.pdf" download class="pdf-dugmesi pdf-indir"><i class="bi bi-download"></i> İndir</a>
+                    </div>
+                  </li>
+                  <li class="pdf-satiri">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>6. Konu: Kam Mekanizması ve Kasnak</h3>
+                      <p class="pdf-meta">
+                        <span><i class="bi bi-bookmark"></i> Konu 6</span>
+                        <span><i class="bi bi-hdd"></i> 2,1 MB</span>
+                      </p>
+                    </div>
+                    <div class="pdf-dugmeleri">
+                      <a href="pdf/06-kam-mekanizmasi-ve-kasnak.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule"><i class="bi bi-eye"></i> Görüntüle</a>
+                      <a href="pdf/06-kam-mekanizmasi-ve-kasnak.pdf" download class="pdf-dugmesi pdf-indir"><i class="bi bi-download"></i> İndir</a>
+                    </div>
+                  </li>
+                  <li class="pdf-satiri">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>7. Konu: Dişliler</h3>
+                      <p class="pdf-meta">
+                        <span><i class="bi bi-bookmark"></i> Konu 7</span>
+                        <span><i class="bi bi-hdd"></i> 4,5 MB</span>
+                      </p>
+                    </div>
+                    <div class="pdf-dugmeleri">
+                      <a href="pdf/07-disliler.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule"><i class="bi bi-eye"></i> Görüntüle</a>
+                      <a href="pdf/07-disliler.pdf" download class="pdf-dugmesi pdf-indir"><i class="bi bi-download"></i> İndir</a>
+                    </div>
+                  </li>
+                  <li class="pdf-satiri pdf-bekleyen">
+                    <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
+                    <div class="pdf-bilgi">
+                      <h3>1, 2, 4 ve 5. Konular</h3>
+                      <p class="pdf-meta"><span><i class="bi bi-hourglass-split"></i> Yakında eklenecek</span></p>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+
             </div>
           </div>
-
-          <!-- ========== MRK107 ========== -->
-          <div class="not-grubu" id="mrk107">
-            <div class="not-grubu-baslik">
-              <span class="grup-kodu sinif-1">MRK107</span>
-              <div>
-                <h2>Teknolojinin Bilimsel İlkeleri</h2>
-                <small>1. Sınıf · 1 doküman</small>
-              </div>
-            </div>
-
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-              <div class="col">
-                <article class="pdf-karti">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>Meslek Yüksekokulları için Fizik</h3>
-                    <p class="pdf-meta">
-                      <span><i class="bi bi-book"></i> Ders kitabı</span>
-                      <span><i class="bi bi-hdd"></i> 4,9 MB</span>
-                    </p>
-                    <div class="pdf-dugmeleri">
-                      <a href="pdf/myo-fizik.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule">
-                        <i class="bi bi-eye"></i> Görüntüle
-                      </a>
-                      <a href="pdf/myo-fizik.pdf" download class="pdf-dugmesi pdf-indir">
-                        <i class="bi bi-download"></i> İndir
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- ========== MRK201 ========== -->
-          <div class="not-grubu" id="mrk201">
-            <div class="not-grubu-baslik">
-              <span class="grup-kodu sinif-2">MRK201</span>
-              <div>
-                <h2>Makine Resmi II</h2>
-                <small>2. Sınıf · 3 doküman</small>
-              </div>
-            </div>
-
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-              <div class="col">
-                <article class="pdf-karti">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>3. Konu: Vida ve Cıvata</h3>
-                    <p class="pdf-meta">
-                      <span><i class="bi bi-bookmark"></i> Konu 3</span>
-                      <span><i class="bi bi-hdd"></i> 3,8 MB</span>
-                    </p>
-                    <div class="pdf-dugmeleri">
-                      <a href="pdf/03-vida-civata.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule">
-                        <i class="bi bi-eye"></i> Görüntüle
-                      </a>
-                      <a href="pdf/03-vida-civata.pdf" download class="pdf-dugmesi pdf-indir">
-                        <i class="bi bi-download"></i> İndir
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="col">
-                <article class="pdf-karti">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>6. Konu: Kam Mekanizması ve Kasnak</h3>
-                    <p class="pdf-meta">
-                      <span><i class="bi bi-bookmark"></i> Konu 6</span>
-                      <span><i class="bi bi-hdd"></i> 2,1 MB</span>
-                    </p>
-                    <div class="pdf-dugmeleri">
-                      <a href="pdf/06-kam-mekanizmasi-ve-kasnak.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule">
-                        <i class="bi bi-eye"></i> Görüntüle
-                      </a>
-                      <a href="pdf/06-kam-mekanizmasi-ve-kasnak.pdf" download class="pdf-dugmesi pdf-indir">
-                        <i class="bi bi-download"></i> İndir
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="col">
-                <article class="pdf-karti">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>7. Konu: Dişliler</h3>
-                    <p class="pdf-meta">
-                      <span><i class="bi bi-bookmark"></i> Konu 7</span>
-                      <span><i class="bi bi-hdd"></i> 4,5 MB</span>
-                    </p>
-                    <div class="pdf-dugmeleri">
-                      <a href="pdf/07-disliler.pdf" target="_blank" class="pdf-dugmesi pdf-goruntule">
-                        <i class="bi bi-eye"></i> Görüntüle
-                      </a>
-                      <a href="pdf/07-disliler.pdf" download class="pdf-dugmesi pdf-indir">
-                        <i class="bi bi-download"></i> İndir
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <!-- Eksik konular -->
-              <div class="col">
-                <article class="pdf-karti pdf-bekleyen">
-                  <div class="pdf-simgesi" aria-hidden="true"><span class="pdf-etiketi">PDF</span></div>
-                  <div class="pdf-bilgi">
-                    <h3>1, 2, 4 ve 5. Konular</h3>
-                    <p class="pdf-meta"><span><i class="bi bi-hourglass-split"></i> Yakında eklenecek</span></p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- Notu olmayan dersler -->
-          <div class="diger-dersler">
-            <i class="bi bi-info-circle"></i>
-            <p>
-              <strong>MRK205</strong> Bilgisayar Destekli Çizim II,
-              <strong>MRK207</strong> Bilgisayar Destekli Üretim ve
-              <strong>MRK255</strong> İleri İmalat Yöntemleri derslerinin notları
-              henüz eklenmedi.
-            </p>
-          </div>
-
         </div>
       </section>
 </main>
