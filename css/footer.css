@@ -164,10 +164,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;            /* telif yazısı ortada */
   gap: 1rem;
+  position: relative;                 /* yukarı butonu sağa sabitlemek için */
   margin-top: 2rem;
-  padding-block: 1.1rem;
+  padding: 1.1rem 56px;               /* yazı butonun altına girmesin */
+  text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.85rem;
 }
@@ -176,8 +178,12 @@
   margin: 0;
 }
 
-/* Yukarı çık butonu */
+/* Yukarı çık butonu: sağ kenarda, dikeyde ortalı */
 .yukari-cik {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin-top: -20px;                  /* yüksekliğin yarısı */
   display: grid;
   place-items: center;
   width: 40px;
