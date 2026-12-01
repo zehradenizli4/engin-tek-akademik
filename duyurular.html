@@ -145,115 +145,79 @@
           </div>
         </div>
       </section>
-            <!-- DUYURU LİSTESİ -->
+      <!-- DUYURU LİSTESİ: tek sütun, sade -->
       <section class="bolum">
         <div class="container">
           <div class="duyurular">
 
-            <!-- Kategori filtresi -->
-            <fieldset class="kategori-filtresi">
+            <!-- Kategori sekmeleri (JS'siz: radio + :has) -->
+            <fieldset class="kategori-sekmeleri">
               <legend class="visually-hidden">Kategoriye göre filtrele</legend>
-              <label><input type="radio" name="kategori" id="kat-hepsi" checked> Hepsi <small>7</small></label>
-              <label class="kategori-odev"><input type="radio" name="kategori" id="kat-odev"> <span class="kategori-noktasi"></span> Ödev <small>1</small></label>
-              <label class="kategori-sinav"><input type="radio" name="kategori" id="kat-sinav"> <span class="kategori-noktasi"></span> Sınav <small>2</small></label>
-              <label class="kategori-not"><input type="radio" name="kategori" id="kat-not"> <span class="kategori-noktasi"></span> Ders Notu <small>2</small></label>
-              <label class="kategori-genel"><input type="radio" name="kategori" id="kat-genel"> <span class="kategori-noktasi"></span> Genel <small>2</small></label>
+              <label><input type="radio" name="kategori" id="kat-hepsi" checked> Hepsi</label>
+              <label class="kategori-odev"><input type="radio" name="kategori" id="kat-odev"> Ödev</label>
+              <label class="kategori-sinav"><input type="radio" name="kategori" id="kat-sinav"> Sınav</label>
+              <label class="kategori-not"><input type="radio" name="kategori" id="kat-not"> Ders Notu</label>
+              <label class="kategori-genel"><input type="radio" name="kategori" id="kat-genel"> Genel</label>
             </fieldset>
 
-            <!-- ========== KASIM 2026 ========== -->
-            <div class="ay-grubu">
-              <h2 class="ay-basligi"><i class="bi bi-calendar3"></i> Kasım 2026</h2>
+            <!-- Sabitlenmiş duyuru -->
+            <a href="odevler.html" class="sabit-duyuru kategori-odev">
+              <i class="bi bi-pin-angle-fill"></i>
+              <span><strong>MRK109 ödevi için son tarih 5 Aralık.</strong> Ödevinizi .zip formatında yükleyiniz.</span>
+              <i class="bi bi-arrow-right satir-oku"></i>
+            </a>
 
-              <article class="duyuru-karti kategori-odev sabit">
-                <time class="duyuru-gunu" datetime="2026-11-27"><strong>27</strong><span>Cuma</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-clipboard-check"></i> Ödev</span>
-                    <span class="yeni-rozeti">Yeni</span>
-                    <span class="sabit-rozeti"><i class="bi bi-pin-angle-fill"></i> Sabitlendi</span>
-                  </div>
-                  <h3>MRK109 Teknik Resim ödevi için son tarih yaklaşıyor</h3>
-                  <p>İzdüşüm çizimleri ödevinin son teslim tarihi 5 Aralık 2026'dır. Ödevinizi <strong>.zip</strong> formatında yükleyiniz.</p>
-                  <a href="odevler.html" class="duyuru-linki">Ödevler sayfasına git <i class="bi bi-arrow-right"></i></a>
+            <!-- Duyurular: her biri tek satır -->
+            <ul class="duyuru-satirlari">
+              <li class="kategori-not yeni">
+                <a href="ders-notlari.html#mrk201" class="duyuru-satiri">
+                  <span class="kategori-adi">Ders Notu</span>
+                  <span class="duyuru-metni"><strong>Dişliler notları eklendi</strong> MRK201 Makine Resmi II, 7. konu</span>
+                  <time datetime="2026-11-24">24 Kas</time>
+                  <i class="bi bi-arrow-right satir-oku"></i>
+                </a>
+              </li>
+              <li class="kategori-sinav">
+                <div class="duyuru-satiri">
+                  <span class="kategori-adi">Sınav</span>
+                  <span class="duyuru-metni"><strong>MRK109 Teknik Resim ara sınavı</strong> 1 Aralık Salı 13:15 · D215</span>
+                  <time datetime="2026-11-20">20 Kas</time>
+                  <span class="satir-oku"></span>
                 </div>
-              </article>
-
-              <article class="duyuru-karti kategori-not">
-                <time class="duyuru-gunu" datetime="2026-11-24"><strong>24</strong><span>Salı</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-file-earmark-pdf"></i> Ders Notu</span>
-                    <span class="yeni-rozeti">Yeni</span>
-                  </div>
-                  <h3>MRK201 Makine Resmi II: Dişliler notları eklendi</h3>
-                  <p>7. konu olan Dişliler'e ait ders notları PDF olarak ders notları sayfasına eklenmiştir.</p>
-                  <a href="ders-notlari.html#mrk201" class="duyuru-linki">Notları görüntüle <i class="bi bi-arrow-right"></i></a>
+              </li>
+              <li class="kategori-genel">
+                <a href="dersler.html" class="duyuru-satiri">
+                  <span class="kategori-adi">Genel</span>
+                  <span class="duyuru-metni"><strong>MRK205 dersi laboratuvarda</strong> Perşembe günleri LAB2'de yapılacaktır</span>
+                  <time datetime="2026-11-18">18 Kas</time>
+                  <i class="bi bi-arrow-right satir-oku"></i>
+                </a>
+              </li>
+              <li class="kategori-not">
+                <a href="ders-notlari.html#mrk201" class="duyuru-satiri">
+                  <span class="kategori-adi">Ders Notu</span>
+                  <span class="duyuru-metni"><strong>Kam mekanizması ve kasnak notları eklendi</strong> MRK201, 6. konu</span>
+                  <time datetime="2026-11-10">10 Kas</time>
+                  <i class="bi bi-arrow-right satir-oku"></i>
+                </a>
+              </li>
+              <li class="kategori-sinav">
+                <div class="duyuru-satiri">
+                  <span class="kategori-adi">Sınav</span>
+                  <span class="duyuru-metni"><strong>Ara sınav haftası</strong> 30 Kasım – 4 Aralık, dersin kendi saatinde</span>
+                  <time datetime="2026-11-03">03 Kas</time>
+                  <span class="satir-oku"></span>
                 </div>
-              </article>
-
-              <article class="duyuru-karti kategori-sinav">
-                <time class="duyuru-gunu" datetime="2026-11-20"><strong>20</strong><span>Cuma</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-pencil-square"></i> Sınav</span>
-                  </div>
-                  <h3>MRK109 Teknik Resim ara sınavı</h3>
-                  <p>Ara sınav 1 Aralık Salı günü saat 13:15'te D215 dersliğinde yapılacaktır. Çizim araçlarınızı getirmeyi unutmayınız.</p>
-                </div>
-              </article>
-
-              <article class="duyuru-karti kategori-genel">
-                <time class="duyuru-gunu" datetime="2026-11-18"><strong>18</strong><span>Çarşamba</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-info-circle"></i> Genel</span>
-                  </div>
-                  <h3>MRK205 dersi laboratuvarda yapılacak</h3>
-                  <p>MRK205 Bilgisayar Destekli Çizim II dersi Perşembe günleri LAB2'de yapılacaktır.</p>
-                  <a href="dersler.html" class="duyuru-linki">Ders programı <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </article>
-
-              <article class="duyuru-karti kategori-not">
-                <time class="duyuru-gunu" datetime="2026-11-10"><strong>10</strong><span>Salı</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-file-earmark-pdf"></i> Ders Notu</span>
-                  </div>
-                  <h3>MRK201: Kam Mekanizması ve Kasnak notları eklendi</h3>
-                  <p>6. konuya ait ders notları ders notları sayfasından indirilebilir.</p>
-                  <a href="ders-notlari.html#mrk201" class="duyuru-linki">Notları görüntüle <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </article>
-
-              <article class="duyuru-karti kategori-sinav">
-                <time class="duyuru-gunu" datetime="2026-11-03"><strong>03</strong><span>Salı</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-pencil-square"></i> Sınav</span>
-                  </div>
-                  <h3>Ara sınav haftası</h3>
-                  <p>Ara sınavlar 30 Kasım – 4 Aralık haftasında, derslerin kendi gün ve saatlerinde yapılacaktır.</p>
-                </div>
-              </article>
-            </div>
-
-            <!-- ========== EKİM 2026 ========== -->
-            <div class="ay-grubu">
-              <h2 class="ay-basligi"><i class="bi bi-calendar3"></i> Ekim 2026</h2>
-
-              <article class="duyuru-karti kategori-genel">
-                <time class="duyuru-gunu" datetime="2026-10-20"><strong>20</strong><span>Salı</span></time>
-                <div class="duyuru-icerik">
-                  <div class="duyuru-etiketleri">
-                    <span class="kategori-etiketi"><i class="bi bi-info-circle"></i> Genel</span>
-                  </div>
-                  <h3>Haftalık ders programı yayınlandı</h3>
-                  <p>Güz dönemi haftalık ders programı ve derslik bilgileri ders programı sayfasında yer almaktadır.</p>
-                  <a href="dersler.html" class="duyuru-linki">Ders programı <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </article>
-            </div>
+              </li>
+              <li class="kategori-genel">
+                <a href="dersler.html" class="duyuru-satiri">
+                  <span class="kategori-adi">Genel</span>
+                  <span class="duyuru-metni"><strong>Haftalık ders programı yayınlandı</strong> Güz dönemi derslik bilgileriyle</span>
+                  <time datetime="2026-10-20">20 Eki</time>
+                  <i class="bi bi-arrow-right satir-oku"></i>
+                </a>
+              </li>
+            </ul>
 
           </div>
         </div>
