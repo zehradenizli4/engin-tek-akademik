@@ -778,3 +778,111 @@
   background-color: var(--beyaz);
   color: var(--lacivert);
 }
+/* ----------------------------------------------------------
+   7. SEKTÖR DENEYİMİ: sade zaman listesi
+   ---------------------------------------------------------- */
+.sektor-listesi {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Soldaki dikey çizgi */
+.sektor-listesi::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(var(--bakir), var(--cizgi));
+}
+
+.sektor-listesi li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px 1fr auto; /* yıl | görev | tür */
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.75rem 0.7rem 1.9rem;
+  border-bottom: 1px dashed var(--cizgi);
+  border-radius: 8px;
+  transition: background-color var(--gecis);
+}
+
+/* Çizgi üzerindeki nokta */
+.sektor-listesi li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--bakir);
+  border-radius: 50%;
+  background-color: var(--beyaz);
+  transform: translateY(-50%);
+  transition: background-color var(--gecis);
+}
+
+.sektor-listesi li:hover {
+  background-color: var(--kirik-beyaz);
+}
+
+.sektor-listesi li:hover::before {
+  background-color: var(--bakir);
+}
+
+.sektor-yili {
+  font-family: var(--yazi-baslik);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bakir);
+}
+
+.sektor-gorev strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--lacivert);
+}
+
+.sektor-gorev small {
+  font-size: 0.8rem;
+  color: var(--metin-soluk);
+}
+
+.sektor-turu {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tur-ozel {
+  background-color: var(--lacivert);
+  color: var(--beyaz);
+}
+
+.tur-kamu {
+  background-color: var(--yesil-acik);
+  color: var(--yesil);
+}
+
+.sektor-link {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Telefonda tür rozeti alta insin */
+@media (max-width: 575.98px) {
+  .sektor-listesi li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .sektor-turu {
+    justify-self: start;
+  }
+}
