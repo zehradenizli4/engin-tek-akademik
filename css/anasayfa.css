@@ -132,7 +132,7 @@
    ---------------------------------------------------------- */
 .teknik-cizim {
   position: relative;
-  max-width: 420px;
+  max-width: 360px;
   margin: 0 0 0 auto; /* sağa yasla */
   padding: 1.25rem 1.25rem 0;
   overflow: hidden;
@@ -541,8 +541,8 @@
    ---------------------------------------------------------- */
 .yayin-karti {
   position: relative;
-  margin-bottom: 1.25rem;
-  padding: 1.5rem 1.75rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
   background-color: var(--beyaz);
@@ -581,14 +581,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .yayin-turu {
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background-color: var(--kirik-beyaz);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--bakir);
 }
@@ -600,15 +600,21 @@
 }
 
 .yayin-karti h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.98rem;
   line-height: 1.4;
+  /* En fazla 2 satır, fazlası "…" ile kesilir */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   letter-spacing: -0.01em;
 }
 
 .yayin-dergi {
-  margin-bottom: 1rem;
-  font-size: 0.92rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.82rem;
   font-style: italic;
   color: var(--metin-soluk);
 }
@@ -617,7 +623,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -628,7 +634,7 @@
 .duyuru-paneli {
   position: sticky; /* kaydırırken ekranda sabit kalır */
   top: 100px; /* üst menünün altında dursun */
-  padding: 2rem;
+  padding: 1.4rem;
   border-radius: 24px;
   background: linear-gradient(160deg, var(--lacivert), var(--lacivert-acik));
   color: rgba(255, 255, 255, 0.85);
@@ -639,8 +645,8 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
   color: var(--beyaz);
 }
 
@@ -651,13 +657,13 @@
 .duyuru-listesi {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1rem;
 }
 
 .duyuru {
   display: flex;
-  gap: 1rem;
-  padding-block: 1.1rem;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -667,8 +673,14 @@
 
 .duyuru p {
   margin: 0.4rem 0 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   line-height: 1.55;
+  /* En fazla 2 satır, fazlası "…" ile kesilir */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .duyuru p strong {
@@ -682,8 +694,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 64px;
+  width: 48px;
+  height: 52px;
   border-radius: 12px;
   background-color: rgba(255, 255, 255, 0.08);
   border-top: 3px solid var(--bakir);
@@ -691,13 +703,13 @@
 
 .duyuru-tarihi strong {
   font-family: var(--yazi-baslik);
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   line-height: 1;
   color: var(--beyaz);
 }
 
 .duyuru-tarihi small {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -719,7 +731,7 @@
 .duyuru-acil {
   margin-inline: -1rem;
   margin-bottom: 0.5rem;
-  padding: 1rem !important;
+  padding: 0.75rem !important;
   border: 1px solid rgba(192, 138, 62, 0.5);
   border-radius: var(--kose);
   background-color: rgba(192, 138, 62, 0.12);
