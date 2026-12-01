@@ -323,15 +323,69 @@
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   list-style: none;
+  position: relative;
 }
 
+/* ⭐ Üst kenarda soldan sağa kayan bakır ışık */
+.metrik-seridi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bakir-acik), transparent);
+  animation: isik-kay 5s ease-in-out 2.2s infinite;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+@keyframes isik-kay {
+  to {
+    transform: translateX(340%); /* şeridin sonuna kadar */
+  }
+}
+
+/* Her kutunun sırası: gecikmeleri hesaplamak için */
+.metrik-seridi li:nth-child(1) { --sira: 0; }
+.metrik-seridi li:nth-child(2) { --sira: 1; }
+.metrik-seridi li:nth-child(3) { --sira: 2; }
+.metrik-seridi li:nth-child(4) { --sira: 3; }
+
 .metrik-seridi li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.85rem;
   padding: 1rem 1.25rem;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
   transition: background-color var(--gecis);
+  /* ⭐ Sırayla aşağıdan gelerek belirme */
+  animation: kutu-gel 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--sira) * 0.12s + 0.15s);
+}
+
+@keyframes kutu-gel {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Üzerine gelince alttan büyüyen bakır çizgi */
+.metrik-seridi li::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
+  left: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--bakir), var(--bakir-acik));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
 }
 
 .metrik-seridi li:first-child {
@@ -340,6 +394,10 @@
 
 .metrik-seridi li:hover {
   background-color: rgba(255, 255, 255, 0.05);
+}
+
+.metrik-seridi li:hover::after {
+  transform: scaleX(1);
 }
 
 .metrik-seridi i {
@@ -352,6 +410,30 @@
   background-color: rgba(192, 138, 62, 0.18);
   font-size: 1.05rem;
   color: var(--bakir-acik);
+  transition:
+    background-color var(--gecis),
+    color var(--gecis),
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); /* hafif yaylanma */
+  /* ⭐ Sırayla atan nabız halkası: sağdan sola dalga gibi */
+  animation: nabiz 4s ease-out infinite;
+  animation-delay: calc(var(--sira) * 0.35s + 2s);
+}
+
+@keyframes nabiz {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 201, 154, 0.45);
+  }
+  30%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(232, 201, 154, 0);
+  }
+}
+
+/* Üzerine gelince ikon dolar, büyür ve hafif döner */
+.metrik-seridi li:hover i {
+  background-color: var(--bakir);
+  color: var(--lacivert);
+  transform: scale(1.1) rotate(-8deg);
 }
 
 /* Sayaç */
@@ -361,8 +443,15 @@
   font-weight: 700;
   line-height: 1;
   color: var(--beyaz);
-  animation: say 2s ease-out 0.3s both;
+  /* Sayaçlar da sırayla başlasın */
+  animation: say 2s ease-out both;
+  animation-delay: calc(var(--sira) * 0.12s + 0.3s);
   counter-reset: sayac var(--sayi); /* --sayi değerini sayaca aktar */
+  transition: color var(--gecis);
+}
+
+.metrik-seridi li:hover .metrik-sayi {
+  color: var(--bakir-acik);
 }
 
 .metrik-sayi::after {
