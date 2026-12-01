@@ -537,95 +537,88 @@
 }
 
 /* ----------------------------------------------------------
-   11. YAYIN KARTLARI
+   11. ÖNE ÇIKAN YAYINLAR: sade liste
    ---------------------------------------------------------- */
-.yayin-karti {
-  position: relative;
-  margin-bottom: 0.75rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--kose);
-  background-color: var(--beyaz);
-  overflow: hidden;
-  transition:
-    transform var(--gecis),
-    box-shadow var(--gecis),
-    border-color var(--gecis);
+.yayin-satirlari {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+  list-style: none;
 }
 
-/* Soldaki bakır şerit: üzerine gelince yukarıdan aşağı büyür */
-.yayin-karti::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background-color: var(--bakir);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform var(--gecis);
+.yayin-satirlari li {
+  border-bottom: 1px solid var(--cizgi);
 }
 
-.yayin-karti:hover {
-  transform: translateX(6px);
-  border-color: transparent;
-  box-shadow: var(--golge);
-}
-
-.yayin-karti:hover::before {
-  transform: scaleY(1);
-}
-
-.yayin-ust {
-  display: flex;
+/* Satırın tamamı bir link: yıl | içerik | ok */
+.yayin-satiri {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 1rem;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
+  padding: 0.85rem 0.75rem;
+  border-radius: 10px;
+  color: var(--metin);
+  text-decoration: none;
+  transition:
+    background-color var(--gecis),
+    transform var(--gecis);
 }
 
-.yayin-turu {
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+.yayin-satiri:hover {
   background-color: var(--kirik-beyaz);
-  font-size: 0.72rem;
-  font-weight: 600;
+  color: var(--metin);
+  transform: translateX(4px);
+}
+
+.satir-yili {
+  font-family: var(--yazi-baslik);
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--bakir);
 }
 
-.yayin-yili {
-  font-family: var(--yazi-baslik);
-  font-weight: 700;
-  color: var(--metin-soluk);
-}
-
-.yayin-karti h3 {
-  margin-bottom: 0.35rem;
-  font-size: 0.98rem;
-  line-height: 1.4;
+.satir-icerik strong {
   /* En fazla 2 satır, fazlası "…" ile kesilir */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  letter-spacing: -0.01em;
+  font-family: var(--yazi-baslik);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--lacivert);
 }
 
-.yayin-dergi {
-  margin-bottom: 0.6rem;
-  font-size: 0.82rem;
-  font-style: italic;
+.satir-icerik small {
+  font-size: 0.78rem;
   color: var(--metin-soluk);
 }
 
-.yayin-linki {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+/* Sağdaki ok: üzerine gelince bakır yuvarlak butona dönüşür */
+.satir-ok {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--cizgi);
+  border-radius: 50%;
   font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
+  color: var(--lacivert);
+  transition:
+    background-color var(--gecis),
+    border-color var(--gecis),
+    color var(--gecis),
+    rotate var(--gecis);
+}
+
+.yayin-satiri:hover .satir-ok {
+  border-color: var(--bakir);
+  background-color: var(--bakir);
+  color: var(--beyaz);
+  rotate: 45deg; /* ↗ ok → yana döner */
 }
 
 /* ----------------------------------------------------------
