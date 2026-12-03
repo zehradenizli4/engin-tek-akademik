@@ -162,10 +162,10 @@
               <h2>Haftalık Ders Programı</h2>
             </div>
             <ul class="program-aciklama">
-              <li><span class="renk-noktasi sinif-1"></span> 1. Sınıf</li>
-              <li><span class="renk-noktasi sinif-2"></span> 2. Sınıf</li>
-              <li><i class="bi bi-door-open"></i> Derslik</li>
-              <li><i class="bi bi-pc-display"></i> Laboratuvar</li>
+              <li class="aciklama-1"><span class="tarama-ornegi sinif-1"></span> 1. Sınıf</li>
+              <li class="aciklama-2"><span class="tarama-ornegi sinif-2"></span> 2. Sınıf</li>
+              <li class="aciklama-derslik"><span class="tarama-ornegi"></span> Derslik</li>
+              <li class="aciklama-lab"><span class="tarama-ornegi ders-lab"></span> Laboratuvar</li>
             </ul>
           </div>
 
@@ -179,23 +179,27 @@
                 <div class="saat-basligi"><strong>2</strong><span>09:30 – 10:15</span></div>
                 <div class="saat-basligi"><strong>3</strong><span>10:30 – 11:15</span></div>
                 <div class="saat-basligi"><strong>4</strong><span>11:30 – 12:15</span></div>
+                <div class="ogle-basligi" aria-hidden="true"><i class="bi bi-cup-hot"></i></div>
                 <div class="saat-basligi"><strong>5</strong><span>13:15 – 14:00</span></div>
                 <div class="saat-basligi"><strong>6</strong><span>14:15 – 15:00</span></div>
                 <div class="saat-basligi"><strong>7</strong><span>15:15 – 16:00</span></div>
                 <div class="saat-basligi"><strong>8</strong><span>16:15 – 17:00</span></div>
+
+                <!-- Öğle arası: tüm günleri kesen dikey şerit -->
+                <div class="ogle-arasi" aria-hidden="true"><span>Öğle arası</span></div>
 
                 <!-- PAZARTESİ -->
                 <div class="gun" style="--gun: 1">Pazartesi</div>
                 <div class="ders-blogu sinif-2" style="--gun: 1; --baslangic: 1; --sure: 4">
                   <span class="ders-kodu">MRK201</span>
                   <strong class="ders-adi">Makine Resmi II</strong>
-                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215 · 2. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215</span>
                   <span class="ders-saati">08:30 – 12:15</span>
                 </div>
-                <div class="ders-blogu sinif-2" style="--gun: 1; --baslangic: 5; --sure: 4">
+                <div class="ders-blogu sinif-2 ders-lab" style="--gun: 1; --baslangic: 5; --sure: 4">
                   <span class="ders-kodu">MRK207</span>
                   <strong class="ders-adi">Bilgisayar Destekli Üretim</strong>
-                  <span class="ders-yeri"><i class="bi bi-pc-display"></i> LAB2 · 2. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-pc-display"></i> LAB2</span>
                   <span class="ders-saati">13:15 – 17:00</span>
                 </div>
 
@@ -204,7 +208,7 @@
                 <div class="ders-blogu sinif-1" style="--gun: 2; --baslangic: 5; --sure: 4">
                   <span class="ders-kodu">MRK109</span>
                   <strong class="ders-adi">Teknik Resim</strong>
-                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215 · 1. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215</span>
                   <span class="ders-saati">13:15 – 17:00</span>
                 </div>
 
@@ -213,22 +217,22 @@
                 <div class="ders-blogu sinif-1" style="--gun: 3; --baslangic: 5; --sure: 2">
                   <span class="ders-kodu">MRK107</span>
                   <strong class="ders-adi">Teknolojinin Bilimsel İlkeleri</strong>
-                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215 · 1. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215</span>
                   <span class="ders-saati">13:15 – 15:00</span>
                 </div>
                 <div class="ders-blogu sinif-2" style="--gun: 3; --baslangic: 7; --sure: 2">
                   <span class="ders-kodu">MRK255</span>
                   <strong class="ders-adi">İleri İmalat Yöntemleri</strong>
-                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215 · 2. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-door-open"></i> D215</span>
                   <span class="ders-saati">15:15 – 17:00</span>
                 </div>
 
                 <!-- PERŞEMBE -->
                 <div class="gun" style="--gun: 4">Perşembe</div>
-                <div class="ders-blogu sinif-2" style="--gun: 4; --baslangic: 5; --sure: 4">
+                <div class="ders-blogu sinif-2 ders-lab" style="--gun: 4; --baslangic: 5; --sure: 4">
                   <span class="ders-kodu">MRK205</span>
                   <strong class="ders-adi">Bilgisayar Destekli Çizim II</strong>
-                  <span class="ders-yeri"><i class="bi bi-pc-display"></i> LAB2 · 2. Sınıf</span>
+                  <span class="ders-yeri"><i class="bi bi-pc-display"></i> LAB2</span>
                   <span class="ders-saati">13:15 – 17:00</span>
                 </div>
 

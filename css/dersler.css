@@ -3,8 +3,38 @@
    ========================================================== */
 
 /* ----------------------------------------------------------
-   2. RENK AÇIKLAMASI VE NOT
+   2. RENK VE TARAMA AÇIKLAMASI
+   Renk = sınıf (1. sınıf bakır, 2. sınıf mavi)
+   Derslik = düz zemin, laboratuvar = çapraz tarama
    ---------------------------------------------------------- */
+
+/* Sınıfa göre renkler:
+   --sinif-rengi: koyu ton (ders kodu, yazı)
+   --ton: canlı ton (sol çizgi, açık zemin) */
+.sinif-1 {
+  --sinif-rengi: #a8722c;
+  --ton: var(--bakir);
+}
+
+.sinif-2 {
+  --sinif-rengi: var(--lacivert-acik);
+  --ton: #4f7cb8;
+}
+
+/* Derslikte tarama yok */
+.ders-blogu,
+.tarama-ornegi {
+  --tarama-cizgisi: color-mix(in srgb, var(--ton) 35%, transparent);
+  --tarama: none;
+}
+
+/* Laboratuvar: iki yönlü (çapraz) tarama */
+.ders-lab {
+  --tarama:
+    repeating-linear-gradient(-45deg, var(--tarama-cizgisi) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(45deg, var(--tarama-cizgisi) 0 1px, transparent 1px 8px);
+}
+
 .program-aciklama {
   display: flex;
   flex-wrap: wrap;
@@ -12,7 +42,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--metin-soluk);
 }
@@ -21,25 +51,34 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  cursor: default;
+  transition: color var(--gecis);
 }
 
-.program-aciklama i {
-  color: var(--bakir);
+.program-aciklama li:hover {
+  color: var(--lacivert);
 }
 
-.renk-noktasi {
-  width: 14px;
+/* Açıklamadaki küçük tarama kareleri */
+.tarama-ornegi {
+  width: 18px;
   height: 14px;
-  border-radius: 4px;
-  background: var(--ders-rengi);
+  border-left: 3px solid var(--ton);
+  border-radius: 2px 4px 4px 2px;
+  background: var(--tarama), color-mix(in srgb, var(--ton) 18%, var(--beyaz));
+}
+
+/* Derslik / laboratuvar örneklerinin rengi nötr gri */
+.tarama-ornegi:not(.sinif-1):not(.sinif-2) {
+  --ton: var(--metin-soluk);
 }
 
 .program-notu {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 1.25rem 0 0;
-  font-size: 0.9rem;
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
   color: var(--metin-soluk);
 }
 
@@ -48,14 +87,13 @@
 }
 
 /* ----------------------------------------------------------
-   3. PROGRAM IZGARASI (CSS GRID)
+   3. PROGRAM: KUTU YOK, PAFTA ÜZERİNE ÇİZİLMİŞ ÇİZELGE
    ---------------------------------------------------------- */
 .program-karti {
-  padding: clamp(1rem, 3vw, 1.75rem);
-  border: 1px solid var(--cizgi);
-  border-radius: 24px;
-  background-color: var(--beyaz);
-  box-shadow: var(--golge);
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
 }
 
 .program-kaydirma {
@@ -63,23 +101,33 @@
 }
 
 .program-izgarasi {
-  --etiket-genisligi: 120px;
+  --etiket-genisligi: 130px;
   display: grid;
-  /* 1 gün sütunu + 8 saat sütunu */
-  grid-template-columns: var(--etiket-genisligi) repeat(8, minmax(90px, 1fr));
-  /* 1 başlık satırı + 5 gün satırı */
-  grid-template-rows: auto repeat(5, minmax(100px, auto));
+  /* gün | 4 sabah saati | öğle arası | 4 öğleden sonra saati */
+  grid-template-columns:
+    var(--etiket-genisligi)
+    repeat(4, minmax(80px, 1fr))
+    36px
+    repeat(4, minmax(80px, 1fr));
+  grid-template-rows: auto repeat(5, minmax(64px, auto));
   min-width: 900px;
 }
 
-/* Başlık satırı */
+/* ---------- Üst satır: cetvel gibi saat ölçeği ---------- */
+.kose-hucre,
+.saat-basligi,
+.ogle-basligi {
+  position: relative;
+  border-bottom: 1.5px solid var(--lacivert);
+}
+
 .kose-hucre {
   display: flex;
   align-items: flex-end;
-  padding: 0 0 0.75rem 1rem;
-  font-size: 0.75rem;
+  padding: 0 0 0.6rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--metin-soluk);
 }
@@ -87,121 +135,241 @@
 .saat-basligi {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-bottom: 0.75rem;
-  text-align: center;
+  align-items: flex-start;
+  padding: 0 0 0.6rem 0.5rem;
+}
+
+/* Her saatin başında cetvel çentiği */
+.saat-basligi::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 1.5px;
+  height: 10px;
+  background-color: var(--lacivert);
+}
+
+/* Saatin ortasında küçük yarım çentik */
+.saat-basligi::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background-color: var(--metin-soluk);
 }
 
 .saat-basligi strong {
   font-family: var(--yazi-baslik);
-  font-size: 1.1rem;
+  font-size: 1rem;
+  line-height: 1;
   color: var(--lacivert);
 }
 
 .saat-basligi span {
-  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   color: var(--metin-soluk);
 }
 
-/* Gün satırı: tüm satırı kaplar.
-   Solda krem gün kutusu, sağda her saatte bir dikey çizgi */
+.ogle-basligi {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.55rem;
+  color: var(--bakir);
+}
+
+/* ---------- Öğle arası: bütün günleri kesen dikey şerit ---------- */
+.ogle-arasi {
+  grid-column: 6;
+  grid-row: 2 / -1;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-inline: 1px dashed var(--cizgi);
+  background-color: var(--beyaz);
+}
+
+.ogle-arasi span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* aşağıdan yukarı okunsun */
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--metin-soluk);
+}
+
+/* ---------- Gün satırı ---------- */
 .gun {
-  grid-row: calc(var(--gun) + 1); /* 1. satır başlık, günler 2'den başlar */
+  grid-row: calc(var(--gun) + 1); /* 1. satır başlık */
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  padding-left: 1rem;
-  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px dashed var(--cizgi);
   font-family: var(--yazi-baslik);
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--lacivert);
-  background:
-    /* 1. katman: soldaki krem gün kutusu */
-    linear-gradient(var(--kirik-beyaz), var(--kirik-beyaz)) 0 0 /
-      var(--etiket-genisligi) 100% no-repeat,
-    /* 2. katman: saat sütunlarını ayıran dikey çizgiler */
-    repeating-linear-gradient(
-        90deg,
-        var(--cizgi) 0 1px,
-        transparent 1px calc(100% / 8)
-      )
-      var(--etiket-genisligi) 0 / calc(100% - var(--etiket-genisligi)) 100%
-      no-repeat;
+  /* gün adı sütununu ayıran ince dikey çizgi */
+  background: linear-gradient(var(--cizgi), var(--cizgi))
+    calc(var(--etiket-genisligi) - 1px) 0 / 1px 100% no-repeat;
 }
 
-/* ⭐ Ders bloğu: satırı ve sütunu veriden hesaplanır */
+/* ---------- ⭐ Ders bloğu ---------- */
 .ders-blogu {
+  --zemin: color-mix(in srgb, var(--ton) 13%, var(--beyaz));
   grid-row: calc(var(--gun) + 1);
-  grid-column: calc(var(--baslangic) + 1) / span var(--sure);
+  /* Öğleden sonraki saatler (5-8) öğle arası sütunu yüzünden 1 kayar:
+     min(1, max(0, başlangıç - 4)) → sabah 0, öğleden sonra 1 */
+  grid-column: calc(var(--baslangic) + 1 + min(1, max(0, var(--baslangic) - 4))) / span var(--sure);
   position: relative;
-  z-index: 1; /* gün satırının üstünde dursun */
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin: 6px;
-  padding: 0.75rem 0.9rem;
-  border-left: 4px solid rgba(255, 255, 255, 0.35);
-  border-radius: 12px;
-  background: var(--ders-rengi);
-  box-shadow: 0 8px 18px rgba(11, 31, 58, 0.18);
-  color: var(--beyaz);
+  z-index: 1;
+  /* İki satırlık liste düzeni:
+     [kod] [ders adı ............]
+     [kod] [derslik] · [saat]       */
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "kod ad ad"
+    "kod yer saat";
+  align-items: center;
+  column-gap: 0.7rem;
+  row-gap: 0.1rem;
+  margin: 6px 5px;
+  padding: 0.5rem 0.8rem;
+  overflow: hidden;
+  border-left: 3px solid var(--ton);
+  border-radius: 4px 10px 10px 4px;
+  background-color: var(--zemin);
+  color: var(--lacivert);
   transition:
-    transform var(--gecis),
-    box-shadow var(--gecis);
-  /* Günlere ve saatlere göre sırayla belirsin */
-  animation: blok-belir 0.5s ease both;
-  animation-delay: calc(var(--gun) * 0.1s + var(--baslangic) * 0.03s);
+    opacity 0.3s ease,
+    filter 0.3s ease,
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
+  /* Kalemle çiziliyormuş gibi soldan sağa açılır */
+  animation: blok-ciz 0.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+  animation-delay: calc(var(--gun) * 0.12s + 0.1s);
 }
 
-@keyframes blok-belir {
+@keyframes blok-ciz {
   from {
-    opacity: 0;
-    scale: 0.92;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
-.ders-blogu:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(11, 31, 58, 0.25);
+/* Tarama katmanı: sağa doğru belirginleşir, yazının altı temiz kalır */
+.ders-blogu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tarama);
+  mask: linear-gradient(90deg, transparent 30%, #000 85%);
+  -webkit-mask: linear-gradient(90deg, transparent 30%, #000 85%);
 }
 
+/* Üzerine gelince renk koyulaşır, blok hafifçe yükselir, tarama kayar */
+.ders-blogu:hover {
+  --zemin: color-mix(in srgb, var(--ton) 22%, var(--beyaz));
+  translate: 0 -2px;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--ton) 25%, transparent);
+}
+
+.ders-blogu:hover::before {
+  animation: tarama-kay 0.9s linear infinite;
+}
+
+@keyframes tarama-kay {
+  to {
+    background-position: 11.31px 0; /* 8px aralığın yatay karşılığı: 8 × √2 */
+  }
+}
+
+/* ⭐ Bir derse gelince diğerleri soluklaşır */
+.program-izgarasi:has(.ders-blogu:hover) .ders-blogu:not(:hover) {
+  opacity: 0.35;
+}
+
+/* ⭐ Açıklamadaki öğeye gelince sadece o gruptaki dersler kalır */
+.bolum:has(.aciklama-1:hover) .ders-blogu:not(.sinif-1),
+.bolum:has(.aciklama-2:hover) .ders-blogu:not(.sinif-2),
+.bolum:has(.aciklama-derslik:hover) .ders-blogu.ders-lab,
+.bolum:has(.aciklama-lab:hover) .ders-blogu:not(.ders-lab) {
+  opacity: 0.15;
+  filter: grayscale(1);
+}
+
+/* Ders kodu: solda, iki satır boyunca dikey ortada */
 .ders-kodu {
-  align-self: flex-start;
-  padding: 0.05rem 0.5rem;
+  grid-area: kod;
+  padding: 0.2rem 0.5rem;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.18);
-  font-size: 0.72rem;
-  font-weight: 600;
+  background-color: var(--sinif-rengi);
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
+  color: var(--beyaz);
 }
 
 .ders-adi {
+  grid-area: ad;
   font-family: var(--yazi-baslik);
-  font-size: 1rem;
-  line-height: 1.3;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  text-wrap: balance; /* dar blokta iki satıra dengeli bölünsün */
 }
 
 .ders-yeri,
 .ders-saati {
-  font-size: 0.8rem;
-  opacity: 0.85;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  color: var(--metin-soluk);
+}
+
+.ders-yeri {
+  grid-area: yer;
+}
+
+.ders-yeri i {
+  color: var(--ton);
+}
+
+.ders-saati {
+  grid-area: saat;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Derslik ile saat arasına nokta */
+.ders-saati::before {
+  content: "· ";
 }
 
 /* Cuma: ders yok */
 .bos-gun {
   grid-row: calc(var(--gun) + 1);
-  grid-column: 2 / -1;
+  grid-column: 2 / 6;
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
+  padding-left: 1rem;
+  font-size: 0.85rem;
   font-style: italic;
   color: var(--metin-soluk);
 }
 
 /* ----------------------------------------------------------
-   4. TELEFON: tablo gün gün kartlara dönüşür
+   4. TELEFON: çizelge gün gün listeye dönüşür
    ---------------------------------------------------------- */
 @media (max-width: 767.98px) {
   .program-kaydirma {
@@ -209,23 +377,24 @@
   }
 
   .program-izgarasi {
-    display: flex; /* grid'i kapat, alt alta diz */
+    display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.5rem;
     min-width: 0;
   }
 
   .kose-hucre,
-  .saat-basligi {
-    display: none; /* saat başlıklarına gerek yok */
+  .saat-basligi,
+  .ogle-basligi,
+  .ogle-arasi {
+    display: none;
   }
 
   .gun {
     margin-top: 0.75rem;
-    padding: 0.6rem 1rem;
-    border-top: none;
-    border-radius: 10px;
-    background: var(--kirik-beyaz);
+    padding-bottom: 0.4rem;
+    border-bottom: 1.5px solid var(--lacivert);
+    background: none;
   }
 
   .ders-blogu {
@@ -233,8 +402,7 @@
   }
 
   .bos-gun {
-    justify-content: flex-start;
-    padding-left: 1rem;
+    padding-left: 0;
   }
 }
 /* ----------------------------------------------------------
