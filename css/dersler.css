@@ -426,7 +426,7 @@
 .ders-klasoru {
   position: relative;
   display: block;
-  height: 230px;
+  height: 250px;
   color: var(--beyaz);
   text-decoration: none;
   perspective: 900px; /* kapağın 3D esnemesi için */
@@ -464,11 +464,10 @@
   top: 44px;
   right: 18px;
   left: 18px;
-  height: 150px;
+  height: 170px;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.65rem 0.9rem;
+  padding: 0.15rem 0.9rem 0 1.4rem; /* kırmızı kenar çizgisinin sağından başlasın */
   border-radius: 8px;
   /* defter çizgileri + solda kırmızı kenar çizgisi */
   background:
@@ -476,11 +475,12 @@
     repeating-linear-gradient(transparent 0 22px, #e8ecf1 22px 23px),
     var(--beyaz);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  color: var(--metin-soluk);
+  color: var(--metin);
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .kagit-basligi {
+  line-height: 23px; /* defter çizgisine otursun */
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -492,7 +492,9 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 23px; /* her satır bir defter çizgisi */
 }
 
 .kagit-satiri i {
@@ -505,7 +507,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: 150px;
+  height: 136px;
   display: flex;
   flex-direction: column;
   padding: 1rem 1.2rem;
@@ -590,12 +592,12 @@
 /* ---------- ⭐ Üzerine gelince (veya klavyeyle seçilince) ---------- */
 .ders-klasoru:hover .klasor-kagidi,
 .ders-klasoru:focus-visible .klasor-kagidi {
-  transform: translateY(-34px) rotate(-1.5deg);
+  transform: translateY(-40px); /* eğilmeden kayar: yazı net kalır */
 }
 
 .ders-klasoru:hover .klasor-kapagi,
 .ders-klasoru:focus-visible .klasor-kapagi {
-  transform: rotateX(-16deg); /* kapak öne doğru esner */
+  transform: rotateX(-10deg); /* kapak öne doğru esner */
   box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.2);
 }
 
