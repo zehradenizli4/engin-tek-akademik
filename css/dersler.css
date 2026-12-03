@@ -406,162 +406,211 @@
   }
 }
 /* ----------------------------------------------------------
-   5. DERS KARTLARI
+   5. VERDİĞİ DERSLER: AÇILAN DOSYA KLASÖRLERİ
+   Katmanlar (arkadan öne):
+   sekme + klasörün arkası → içindeki kâğıt → ön kapak
+   Üzerine gelince kapak esner, kâğıt yukarı kayar.
    ---------------------------------------------------------- */
-.ders-karti {
+
+/* Klasör renkleri: kapak (açık) ve arka yüz (koyu) */
+.ders-klasoru.sinif-1 {
+  --kapak: linear-gradient(150deg, #cf9a4e, var(--bakir) 55%, #a8722c);
+  --arka: #95641f;
+}
+
+.ders-klasoru.sinif-2 {
+  --kapak: linear-gradient(150deg, #2b4a73, var(--lacivert-acik) 55%, var(--lacivert));
+  --arka: #081629;
+}
+
+.ders-klasoru {
+  position: relative;
+  display: block;
+  height: 230px;
+  color: var(--beyaz);
+  text-decoration: none;
+  perspective: 900px; /* kapağın 3D esnemesi için */
+  outline: none;
+}
+
+/* ---------- Sekme ve klasörün arka yüzü ---------- */
+.klasor-sekmesi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* kâğıt yükselince ders kodu örtülmesin */
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 1.1rem;
+  border-radius: 10px 16px 0 0;
+  background-color: var(--arka);
+  font-family: var(--yazi-baslik);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.klasor-arkasi {
+  position: absolute;
+  inset: 28px 0 0;
+  border-radius: 0 16px 16px 16px;
+  background-color: var(--arka);
+}
+
+/* ---------- İçindeki kâğıt: çizgili defter yaprağı ---------- */
+.klasor-kagidi {
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  left: 18px;
+  height: 150px;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--kose);
-  background-color: var(--beyaz);
-  transition:
-    transform var(--gecis),
-    box-shadow var(--gecis);
+  gap: 0.3rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  /* defter çizgileri + solda kırmızı kenar çizgisi */
+  background:
+    linear-gradient(90deg, transparent 10px, rgba(200, 70, 70, 0.35) 10px 11px, transparent 11px),
+    repeating-linear-gradient(transparent 0 22px, #e8ecf1 22px 23px),
+    var(--beyaz);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: var(--metin-soluk);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.ders-karti:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(11, 31, 58, 0.15);
+.kagit-basligi {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bakir);
 }
 
-/* Üst renkli kısım */
-.ders-karti-ust {
-  position: relative;
+.kagit-satiri {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  min-height: 120px;
-  padding: 1.5rem;
-  overflow: hidden;
-  background: var(--ders-rengi); /* sinif-1 / sinif-2'den gelir */
-  color: var(--beyaz);
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
 }
 
-/* Üstteki ince kareli desen */
-.ders-karti-ust::after {
+.kagit-satiri i {
+  color: var(--lacivert);
+}
+
+/* ---------- Ön kapak ---------- */
+.klasor-kapagi {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.2rem;
+  overflow: hidden;
+  border-radius: 14px 14px 16px 16px;
+  background: var(--kapak);
+  box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.12);
+  transform-origin: bottom;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+
+/* Kapakta silik kareli desen (milimetrik kâğıt gibi) */
+.klasor-kapagi::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
-  transition: background-position 0.8s ease;
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
   pointer-events: none;
 }
 
-/* Karta gelince desen kayar */
-.ders-karti:hover .ders-karti-ust::after {
-  background-position: 20px 20px;
-}
-
-/* İçi boş dev ders kodu */
-.ders-karti-kodu {
-  position: relative;
-  z-index: 1;
-  font-family: var(--yazi-baslik);
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
-}
-
-.ders-karti-ikon {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.15);
-  font-size: 1.4rem;
-  transition: transform var(--gecis);
-}
-
-.ders-karti:hover .ders-karti-ikon {
-  transform: rotate(-12deg) scale(1.1);
-}
-
-/* Gövde */
-.ders-karti-govde {
-  display: flex;
-  flex: 1; /* kalan yüksekliği doldur */
-  flex-direction: column;
-  padding: 1.5rem;
-}
-
-.ders-karti-govde h3 {
-  margin-bottom: 1rem;
-  font-size: 1.15rem;
-}
-
-.ders-bilgileri {
-  display: grid;
-  gap: 0.45rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
-  color: var(--metin-soluk);
-}
-
-.ders-bilgileri li {
+.kapak-ust {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: space-between;
 }
 
-.ders-bilgileri i {
-  color: var(--bakir);
+.kapak-sinif {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
-/* Alt kısım: her zaman kartın en altında */
-.ders-karti-alt {
+.kapak-ikon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  font-size: 1rem;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.kapak-adi {
+  margin: 0.45rem 0 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--beyaz);
+}
+
+.kapak-alt {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--cizgi);
+  font-size: 0.8rem;
 }
 
-.not-rozeti {
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background-color: var(--yesil-acik);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--yesil);
+.kapak-alt > span:first-child {
+  opacity: 0.8;
 }
 
-.not-rozeti.not-yok {
-  background-color: var(--kirik-beyaz);
-  color: var(--metin-soluk);
-}
-
-.ders-linki {
+.kapak-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9rem;
+  gap: 0.3rem;
   font-weight: 600;
-  color: var(--lacivert);
-  text-decoration: none;
 }
 
-.ders-linki i {
+.kapak-link i {
   transition: transform var(--gecis);
 }
 
-.ders-karti:hover .ders-linki {
-  color: var(--bakir);
+/* ---------- ⭐ Üzerine gelince (veya klavyeyle seçilince) ---------- */
+.ders-klasoru:hover .klasor-kagidi,
+.ders-klasoru:focus-visible .klasor-kagidi {
+  transform: translateY(-34px) rotate(-1.5deg);
 }
 
-.ders-karti:hover .ders-linki i {
+.ders-klasoru:hover .klasor-kapagi,
+.ders-klasoru:focus-visible .klasor-kapagi {
+  transform: rotateX(-16deg); /* kapak öne doğru esner */
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ders-klasoru:hover .kapak-ikon,
+.ders-klasoru:focus-visible .kapak-ikon {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.ders-klasoru:hover .kapak-link i,
+.ders-klasoru:focus-visible .kapak-link i {
   transform: translateX(4px);
+}
+
+/* Klavyeyle gezinirken odak çizgisi */
+.ders-klasoru:focus-visible .klasor-kapagi {
+  outline: 3px solid var(--bakir-acik);
+  outline-offset: -3px;
 }
