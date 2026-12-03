@@ -8,6 +8,7 @@
    iç sayfalardaki bant gibi içerik genişliğinde, yuvarlak köşeli lacivert kart */
 .giris {
   padding-top: 1.25rem;
+  padding-bottom: 2rem; /* kart ile alttaki bölüm arasında boşluk */
   color: var(--beyaz);
 }
 
