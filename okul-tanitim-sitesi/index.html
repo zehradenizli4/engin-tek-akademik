@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mavi Ufuk Anadolu Lisesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lacivert: #1E3A8A;
+    --lacivert-koyu: #172554;
+    --altin: #F59E0B;
+    --zemin: #F8FAFC;
+    --metin: #1F2937;
+    --soluk: #64748B;
+    --cizgi: #E2E8F0;
+    --beyaz: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--metin); background: var(--zemin); font-size: 16px; line-height: 1.6; }
+  h1, h2, h3, .logo-ad { font-family: 'Poppins', sans-serif; line-height: 1.2; }
+  a { color: inherit; text-decoration: none; }
+  .kapsayici { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Butonlar */
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 16px; }
+  .btn-dolu { background: var(--altin); color: var(--lacivert-koyu); }
+  .btn-cerceve { border: 2px solid var(--beyaz); color: var(--beyaz); }
+  .btn-lacivert { background: var(--lacivert); color: var(--beyaz); }
+
+  /* Navbar */
+  .navbar { background: var(--beyaz); border-bottom: 1px solid var(--cizgi); }
+  .navbar .kapsayici { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-isaret { width: 44px; height: 44px; border-radius: 10px; background: var(--lacivert); display: flex; align-items: center; justify-content: center; }
+  .logo-ad { font-size: 18px; color: var(--lacivert); }
+  .logo-alt { font-size: 12px; color: var(--soluk); }
+  .menu { display: flex; gap: 32px; font-weight: 500; font-size: 15px; }
+  .menu a.aktif { color: var(--lacivert); border-bottom: 2px solid var(--altin); padding-bottom: 4px; }
+  .navbar .btn { padding: 10px 22px; font-size: 15px; }
+
+  /* Hero */
+  .hero { background: linear-gradient(120deg, var(--lacivert-koyu) 0%, var(--lacivert) 100%); color: var(--beyaz); }
+  .hero .kapsayici { display: flex; align-items: center; gap: 48px; padding-top: 96px; padding-bottom: 96px; }
+  .hero-metin { flex: 1; }
+  .etiket { display: inline-block; background: rgba(245,158,11,0.15); color: var(--altin); font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; }
+  .hero h1 { font-size: 52px; margin-bottom: 20px; }
+  .hero h1 span { color: var(--altin); }
+  .hero p { font-size: 18px; color: #CBD5E1; max-width: 520px; margin-bottom: 36px; }
+  .hero-butonlar { display: flex; gap: 16px; }
+  .hero-gorsel { flex: 1; height: 400px; border-radius: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; }
+
+  /* Sayılar */
+  .sayilar { margin-top: -48px; }
+  .sayilar-kutu { background: var(--beyaz); border-radius: 20px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); display: flex; }
+  .sayi { flex: 1; padding: 32px; text-align: center; border-right: 1px solid var(--cizgi); }
+  .sayi:last-child { border-right: none; }
+  .sayi strong { display: block; font-family: 'Poppins', sans-serif; font-size: 40px; color: var(--lacivert); }
+  .sayi span { color: var(--soluk); font-size: 15px; }
+
+  /* Bölüm başlıkları */
+  .bolum { padding: 96px 0; }
+  .bolum-ust { font-size: 14px; font-weight: 600; color: var(--altin); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .bolum h2 { font-size: 36px; color: var(--lacivert-koyu); margin-bottom: 16px; }
+  .bolum-baslik-satir { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .link-ok { color: var(--lacivert); font-weight: 600; }
+
+  /* Hakkımızda */
+  .hakkimizda .kapsayici { display: flex; align-items: center; gap: 64px; }
+  .foto-alan { flex: 1; height: 420px; border-radius: 20px; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--lacivert); font-weight: 500; }
+  .hakkimizda-metin { flex: 1; }
+  .hakkimizda-metin p { color: var(--soluk); margin-bottom: 24px; font-size: 17px; }
+  .madde-liste { list-style: none; margin-bottom: 32px; }
+  .madde-liste li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 500; }
+  .tik { width: 24px; height: 24px; border-radius: 50%; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+  /* Duyurular */
+  .duyurular { background: var(--beyaz); }
+  .kartlar { display: flex; gap: 24px; }
+  .kart { flex: 1; background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 16px; overflow: hidden; }
+  .kart-gorsel { height: 180px; display: flex; align-items: center; justify-content: center; }
+  .kart-icerik { padding: 24px; }
+  .kart-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+  .rozet { padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+  .tarih { color: var(--soluk); }
+  .kart h3 { font-size: 19px; margin-bottom: 10px; color: var(--lacivert-koyu); }
+  .kart p { color: var(--soluk); font-size: 15px; margin-bottom: 16px; }
+
+  /* Etkinlikler */
+  .etkinlik-liste { display: flex; flex-direction: column; gap: 16px; }
+  .etkinlik { display: flex; align-items: center; gap: 24px; background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 16px; padding: 20px 28px; }
+  .tarih-kutu { width: 72px; height: 72px; border-radius: 14px; background: var(--lacivert); color: var(--beyaz); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tarih-kutu strong { font-family: 'Poppins', sans-serif; font-size: 26px; line-height: 1; }
+  .tarih-kutu span { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .etkinlik-bilgi { flex: 1; }
+  .etkinlik-bilgi h3 { font-size: 18px; color: var(--lacivert-koyu); margin-bottom: 4px; }
+  .etkinlik-bilgi p { color: var(--soluk); font-size: 14px; }
+
+  /* Kayıt çağrısı */
+  .cagri { background: var(--altin); border-radius: 24px; padding: 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .cagri h2 { font-size: 32px; color: var(--lacivert-koyu); margin-bottom: 8px; }
+  .cagri p { color: #78350F; font-size: 17px; }
+
+  /* Footer */
+  .footer { background: var(--lacivert-koyu); color: #CBD5E1; padding: 72px 0 0; margin-top: 96px; }
+  .footer-ust { display: flex; gap: 64px; padding-bottom: 48px; }
+  .footer-kolon { flex: 1; }
+  .footer-kolon.genis { flex: 1.6; }
+  .footer h4 { color: var(--beyaz); font-family: 'Poppins', sans-serif; font-size: 16px; margin-bottom: 20px; }
+  .footer-kolon a, .footer-kolon p { display: block; font-size: 15px; margin-bottom: 10px; }
+  .footer .logo-ad { color: var(--beyaz); }
+  .sosyal { display: flex; gap: 12px; margin-top: 20px; }
+  .sosyal span { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--beyaz); font-size: 14px; }
+  .footer-alt { border-top: 1px solid rgba(255,255,255,0.1); padding: 24px 0; text-align: center; font-size: 14px; color: #94A3B8; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="kapsayici">
+    <a href="#" class="logo">
+      <div class="logo-isaret">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5z" fill="#F59E0B"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5l-6 3-6-3z" fill="#fff"/></svg>
+      </div>
+      <div>
+        <div class="logo-ad">Mavi Ufuk</div>
+        <div class="logo-alt">Anadolu Lisesi</div>
+      </div>
+    </a>
+    <nav class="menu">
+      <a href="#" class="aktif">Ana Sayfa</a>
+      <a href="#">Hakkımızda</a>
+      <a href="#">Akademik</a>
+      <a href="#">Öğrenci Hayatı</a>
+      <a href="#">Duyurular</a>
+      <a href="#">İletişim</a>
+    </nav>
+    <a href="#" class="btn btn-lacivert">Kayıt Ol</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kapsayici">
+    <div class="hero-metin">
+      <span class="etiket">2026–2027 Kayıtları Başladı</span>
+      <h1>Geleceğe Hazırlanan <span>Nesiller</span> Burada Yetişiyor</h1>
+      <p>Güçlü akademik kadromuz, zengin sosyal etkinliklerimiz ve modern kampüsümüzle öğrencilerimizi hayata hazırlıyoruz.</p>
+      <div class="hero-butonlar">
+        <a href="#" class="btn btn-dolu">Okulu Tanı</a>
+        <a href="#" class="btn btn-cerceve">İletişime Geç</a>
+      </div>
+    </div>
+    <div class="hero-gorsel">
+      <!-- Okul binası çizimi: Figma'da gerçek bir fotoğrafla değiştirilebilir -->
+      <svg width="340" height="280" viewBox="0 0 340 280" fill="none">
+        <rect x="20" y="250" width="300" height="10" rx="3" fill="#3B5BB5"/>
+        <rect x="60" y="120" width="220" height="130" fill="#E2E8F0"/>
+        <path d="M45 125 L170 55 L295 125 Z" fill="#F59E0B"/>
+        <circle cx="170" cy="100" r="16" fill="#fff"/>
+        <path d="M170 92 v8 l6 4" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
+        <rect x="80" y="140" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="125" y="140" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="185" y="140" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="230" y="140" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="80" y="192" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="230" y="192" width="30" height="34" rx="3" fill="#93C5FD"/>
+        <rect x="145" y="190" width="50" height="60" rx="4" fill="#1E3A8A"/>
+        <rect x="168" y="10" width="3" height="50" fill="#fff"/>
+        <path d="M171 12 h36 l-8 10 l8 10 h-36 z" fill="#EF4444"/>
+        <circle cx="30" cy="225" r="22" fill="#22C55E" opacity="0.8"/>
+        <rect x="28" y="230" width="4" height="22" fill="#854D0E"/>
+        <circle cx="310" cy="225" r="22" fill="#22C55E" opacity="0.8"/>
+        <rect x="308" y="230" width="4" height="22" fill="#854D0E"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SAYILARLA OKULUMUZ -->
+<section class="sayilar">
+  <div class="kapsayici">
+    <div class="sayilar-kutu">
+      <div class="sayi"><strong>850+</strong><span>Öğrenci</span></div>
+      <div class="sayi"><strong>60</strong><span>Uzman Öğretmen</span></div>
+      <div class="sayi"><strong>15</strong><span>Öğrenci Kulübü</span></div>
+      <div class="sayi"><strong>%95</strong><span>Üniversite Başarısı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section class="bolum hakkimizda">
+  <div class="kapsayici">
+    <div class="foto-alan">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+      Okul fotoğrafı
+    </div>
+    <div class="hakkimizda-metin">
+      <div class="bolum-ust">Hakkımızda</div>
+      <h2>1985'ten Beri Eğitimde Güvenilir Adres</h2>
+      <p>Mavi Ufuk Anadolu Lisesi, 40 yılı aşkın deneyimiyle öğrencilerine akademik başarının yanında değerler, merak ve özgüven kazandırmayı amaçlar.</p>
+      <ul class="madde-liste">
+        <li><span class="tik">✓</span>Modern laboratuvarlar ve akıllı sınıflar</li>
+        <li><span class="tik">✓</span>Birebir rehberlik ve kariyer danışmanlığı</li>
+        <li><span class="tik">✓</span>Ulusal ve uluslararası proje deneyimi</li>
+      </ul>
+      <a href="#" class="btn btn-lacivert">Daha Fazla Bilgi</a>
+    </div>
+  </div>
+</section>
+
+<!-- DUYURULAR -->
+<section class="bolum duyurular">
+  <div class="kapsayici">
+    <div class="bolum-baslik-satir">
+      <div>
+        <div class="bolum-ust">Duyurular</div>
+        <h2 style="margin-bottom:0">Okulumuzdan Haberler</h2>
+      </div>
+      <a href="#" class="link-ok">Tüm duyurular →</a>
+    </div>
+    <div class="kartlar">
+      <article class="kart">
+        <div class="kart-gorsel" style="background:#DBEAFE">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.5"><path d="M9 3h6l-1 8 4 9H6l4-9-1-8z"/></svg>
+        </div>
+        <div class="kart-icerik">
+          <div class="kart-ust"><span class="rozet" style="background:#DBEAFE;color:#1E3A8A">Başarı</span><span class="tarih">28 Kasım 2026</span></div>
+          <h3>TÜBİTAK Proje Yarışmasında Bölge Birinciliği</h3>
+          <p>Kimya kulübü öğrencilerimiz geliştirdikleri su arıtma projesiyle finale kaldı.</p>
+          <a href="#" class="link-ok">Devamını oku →</a>
+        </div>
+      </article>
+      <article class="kart">
+        <div class="kart-gorsel" style="background:#FEF3C7">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+        <div class="kart-icerik">
+          <div class="kart-ust"><span class="rozet" style="background:#FEF3C7;color:#B45309">Sınav</span><span class="tarih">25 Kasım 2026</span></div>
+          <h3>1. Dönem Ortak Sınav Takvimi Yayımlandı</h3>
+          <p>Tüm sınıf seviyeleri için ortak sınav tarihleri ve salon dağılımları açıklandı.</p>
+          <a href="#" class="link-ok">Devamını oku →</a>
+        </div>
+      </article>
+      <article class="kart">
+        <div class="kart-gorsel" style="background:#DCFCE7">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18M3 12h18"/></svg>
+        </div>
+        <div class="kart-icerik">
+          <div class="kart-ust"><span class="rozet" style="background:#DCFCE7;color:#15803D">Etkinlik</span><span class="tarih">20 Kasım 2026</span></div>
+          <h3>Erasmus+ Öğrenci Değişim Programı Başvuruları</h3>
+          <p>11. sınıf öğrencilerimiz için İspanya ve İtalya değişim programı başvuruları açıldı.</p>
+          <a href="#" class="link-ok">Devamını oku →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ETKİNLİKLER -->
+<section class="bolum">
+  <div class="kapsayici">
+    <div class="bolum-baslik-satir">
+      <div>
+        <div class="bolum-ust">Takvim</div>
+        <h2 style="margin-bottom:0">Yaklaşan Etkinlikler</h2>
+      </div>
+      <a href="#" class="link-ok">Tüm etkinlikler →</a>
+    </div>
+    <div class="etkinlik-liste">
+      <div class="etkinlik">
+        <div class="tarih-kutu"><strong>10</strong><span>Ara</span></div>
+        <div class="etkinlik-bilgi"><h3>Bilim Fuarı</h3><p>Spor salonu · 10:00 – 16:00</p></div>
+        <a href="#" class="link-ok">Detaylar →</a>
+      </div>
+      <div class="etkinlik">
+        <div class="tarih-kutu"><strong>18</strong><span>Ara</span></div>
+        <div class="etkinlik-bilgi"><h3>Veli – Öğretmen Toplantısı</h3><p>Tüm sınıflar · 14:00 – 17:00</p></div>
+        <a href="#" class="link-ok">Detaylar →</a>
+      </div>
+      <div class="etkinlik">
+        <div class="tarih-kutu"><strong>24</strong><span>Ara</span></div>
+        <div class="etkinlik-bilgi"><h3>Kış Konseri</h3><p>Konferans salonu · 19:00</p></div>
+        <a href="#" class="link-ok">Detaylar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAYIT ÇAĞRISI -->
+<section>
+  <div class="kapsayici">
+    <div class="cagri">
+      <div>
+        <h2>Ailemize Katılmak İster misiniz?</h2>
+        <p>2026–2027 eğitim yılı için ön kayıt ve okul ziyareti randevusu alın.</p>
+      </div>
+      <a href="#" class="btn btn-lacivert">Ön Kayıt Formu</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="kapsayici">
+    <div class="footer-ust">
+      <div class="footer-kolon genis">
+        <div class="logo" style="margin-bottom:20px">
+          <div class="logo-isaret" style="background:#F59E0B">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5z" fill="#172554"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5l-6 3-6-3z" fill="#fff"/></svg>
+          </div>
+          <div><div class="logo-ad">Mavi Ufuk</div><div class="logo-alt" style="color:#94A3B8">Anadolu Lisesi</div></div>
+        </div>
+        <p>Öğrencilerimizi bilgiyle, değerlerle ve özgüvenle geleceğe hazırlıyoruz.</p>
+        <div class="sosyal"><span>in</span><span>ig</span><span>yt</span><span>x</span></div>
+      </div>
+      <div class="footer-kolon">
+        <h4>Hızlı Linkler</h4>
+        <a href="#">Hakkımızda</a>
+        <a href="#">Akademik</a>
+        <a href="#">Öğrenci Hayatı</a>
+        <a href="#">Duyurular</a>
+      </div>
+      <div class="footer-kolon">
+        <h4>Öğrenciler</h4>
+        <a href="#">Ders Programı</a>
+        <a href="#">Sınav Takvimi</a>
+        <a href="#">Kulüpler</a>
+        <a href="#">Kütüphane</a>
+      </div>
+      <div class="footer-kolon">
+        <h4>İletişim</h4>
+        <p>Örnek Mah. Eğitim Cad. No: 1<br>Ankara</p>
+        <p>(0312) 000 00 00</p>
+        <p>info@maviufuk.example</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-alt">© 2026 Mavi Ufuk Anadolu Lisesi. Tüm hakları saklıdır.</div>
+</footer>
+
+</body>
+</html>
