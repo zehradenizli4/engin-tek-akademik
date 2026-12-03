@@ -431,29 +431,144 @@
 }
 
 /* ----------------------------------------------------------
-   4. YAYIN LİSTESİ
+   4. YAYIN LİSTESİ: YILLARA GÖRE ZAMAN ÇİZELGESİ
+   - Solda yapışkan (sticky) yıl etiketi
+   - Kaydırdıkça bakır renge dolan dikey çizgi
+   - Ekrana girerken yandan kayarak gelen kartlar
+   - Filtreye göre canlı değişen "X yayın" sayısı (CSS sayacı)
    ---------------------------------------------------------- */
+
+/* Özet kutusunun yumuşak açılması için "auto" yüksekliğe geçiş izni */
 .yayin-listesi {
+  --yil-sutunu: 128px;   /* soldaki yıl sütununun genişliği */
+  --cizgi-x: 128px;      /* dikey çizginin soldan uzaklığı */
+  position: relative;
   display: grid;
-  gap: 1rem;
+  gap: 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  interpolate-size: allow-keywords;
 }
 
-.yayin-ogesi {
+/* Gri ana çizgi */
+.yayin-listesi::before,
+.yayin-listesi::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: var(--cizgi-x);
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--cizgi);
+}
+
+/* ⭐ Üstüne binen bakır çizgi: sayfa kaydırıldıkça aşağı doğru dolar */
+.yayin-listesi::after {
+  background: linear-gradient(var(--bakir-acik), var(--bakir));
+  transform-origin: top;
+  animation: cizgi-dol linear both;
+  animation-timeline: view();            /* zaman yerine kaydırma ilerlemesi */
+  animation-range: entry 40% exit 60%;
+}
+
+@keyframes cizgi-dol {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Yıl grubu: solda yıl, sağda o yılın yayınları ---------- */
+.yil-grubu {
   display: grid;
-  grid-template-columns: 70px 1fr auto; /* yıl | içerik | buton */
-  gap: 1.5rem;
+  grid-template-columns: var(--yil-sutunu) minmax(0, 1fr);
+  counter-reset: yil-sayaci; /* her yıl için sayaç sıfırlanır */
+}
+
+/* Filtre seçiliyken o yılda hiç uygun yayın yoksa grubu tamamen gizle */
+.yayin-kutuphanesi:has(#filtre-makale:checked) .yil-grubu:not(:has(.tur-makale)),
+.yayin-kutuphanesi:has(#filtre-bildiri:checked) .yil-grubu:not(:has(.tur-bildiri)) {
+  display: none;
+}
+
+/* Yıl etiketi: HTML'de sonda ama grid ile sol sütuna, en üste yerleşiyor */
+.yil-etiketi {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;      /* ⭐ grup boyunca ekranın üstünde asılı kalır */
+  top: 110px;
+  z-index: 2;
+  margin-top: 16px;      /* yıl düğümü ilk kartın düğümüyle aynı hizada */
+  padding-right: 1.75rem;
+  font-family: var(--yazi-baslik);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  color: var(--lacivert);
+}
+
+/* ⭐ Yılın altındaki "2 yayın" yazısı: CSS sayacı sadece GÖRÜNEN kartları sayar,
+   bu yüzden filtre değişince sayı da kendiliğinden değişir */
+.yil-etiketi::after {
+  content: counter(yil-sayaci) " yayın";
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--yazi-govde);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--metin-soluk);
+}
+
+/* Çizginin üstündeki büyük yıl düğümü */
+.yil-etiketi::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--kirik-beyaz);
+  border-radius: 50%;
+  background-color: var(--lacivert);
+  box-shadow: 0 0 0 2px var(--lacivert);
+}
+
+/* O yılın kartları */
+.yil-yayinlari {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+
+/* ---------- Kart ---------- */
+.yayin-ogesi {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto; /* içerik | buton */
+  gap: 1.25rem;
   align-items: start;
-  padding: 1.5rem 1.75rem;
+  padding: 1.1rem 1.35rem;
   border: 1px solid var(--cizgi);
-  border-radius: var(--kose);
+  border-radius: 14px;
   background-color: var(--beyaz);
+  counter-increment: yil-sayaci;
   transition:
     border-color var(--gecis),
-    box-shadow var(--gecis);
-  /* Filtre değişince (display: none'dan geri gelince) animasyon yeniden oynar */
+    box-shadow var(--gecis),
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Filtre değişince animasyon yeniden oynar (eski tarayıcılar için) */
   animation: liste-belir 0.45s ease both;
 }
 
@@ -464,70 +579,131 @@
   }
 }
 
-.yayin-ogesi:hover {
-  border-color: var(--bakir);
-  box-shadow: var(--golge);
+/* ⭐ Destekleyen tarayıcılarda: kart ekrana girerken sağdan kayarak gelsin */
+@supports (animation-timeline: view()) {
+  .yayin-ogesi {
+    animation: kart-kay linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
 }
 
-/* Bildiriler sol kenarda bakır, makaleler lacivert şerit */
+@keyframes kart-kay {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.97);
+  }
+}
+
+/* Karttan çizgiye uzanan küçük bağlantı + düğüm */
+.yayin-ogesi::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: calc(-2rem - 5px);   /* çizginin tam üstü */
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--tur-rengi);
+  border-radius: 50%;
+  background-color: var(--kirik-beyaz);
+  transition:
+    background-color var(--gecis),
+    transform var(--gecis);
+}
+
+.yayin-ogesi::after {
+  content: "";
+  position: absolute;
+  top: calc(1.45rem + 5px);
+  left: calc(-2rem + 7px);
+  width: calc(2rem - 7px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--tur-rengi), transparent);
+  opacity: 0.35;
+  transition: opacity var(--gecis);
+}
+
+/* Türe göre renk: tek değişkenle */
 .tur-makale {
-  border-left: 4px solid var(--lacivert);
+  --tur-rengi: var(--lacivert);
 }
 
 .tur-bildiri {
-  border-left: 4px solid var(--bakir);
+  --tur-rengi: var(--bakir);
 }
 
-.yayin-ogesi-yil {
-  font-family: var(--yazi-baslik);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--lacivert);
+/* Üzerine gelince: kart çizgiden uzaklaşır, düğüm dolar ve büyür */
+.yayin-ogesi:hover {
+  translate: 6px 0;
+  border-color: var(--tur-rengi);
+  box-shadow: 0 14px 30px rgba(11, 31, 58, 0.08);
 }
 
+.yayin-ogesi:hover::before {
+  background-color: var(--tur-rengi);
+  transform: scale(1.3);
+}
+
+.yayin-ogesi:hover::after {
+  opacity: 1;
+}
+
+/* Etiketler */
 .yayin-etiketleri {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.6rem;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
 }
 
 .etiket-tur,
 .etiket-indeks {
-  padding: 0.15rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.tur-makale .etiket-tur {
-  background-color: var(--lacivert);
-  color: var(--beyaz);
-}
-
-.tur-bildiri .etiket-tur {
-  background-color: var(--bakir);
+.etiket-tur {
+  background-color: var(--tur-rengi);
   color: var(--beyaz);
 }
 
 .etiket-indeks {
-  background-color: var(--kirik-beyaz);
+  border: 1px solid var(--cizgi);
   color: var(--metin-soluk);
 }
 
+/* ⭐ SCI-Expanded: üzerinden ışık geçen bakır etiket */
+.etiket-sci {
+  border-color: transparent;
+  background:
+    linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%)
+      -150% 0 / 250% 100% no-repeat,
+    linear-gradient(90deg, var(--bakir-acik), var(--bakir));
+  color: var(--lacivert);
+  animation: etiket-parla 3.5s ease-in-out infinite;
+}
+
+@keyframes etiket-parla {
+  60%,
+  100% {
+    background-position: 150% 0, 0 0;
+  }
+}
+
 .yayin-ogesi h3 {
-  margin-bottom: 0.4rem;
-  font-size: 1.08rem;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
 .yayin-yazarlar {
-  margin-bottom: 0.2rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.1rem;
+  font-size: 0.85rem;
   color: var(--metin-soluk);
 }
 
@@ -536,79 +712,181 @@
 }
 
 .yayin-yeri {
-  margin-bottom: 0.6rem;
-  font-size: 0.88rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
   font-style: italic;
   color: var(--metin-soluk);
 }
 
-/* Açılır özet (details/summary) */
+/* ---------- Açılır özet: yüksekliği yumuşakça açılır ---------- */
 .yayin-ozet summary {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.88rem;
+  gap: 0.3rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--bakir);
   cursor: pointer;
-  list-style: none; /* varsayılan üçgeni kaldır */
+  list-style: none;
 }
 
 .yayin-ozet summary::-webkit-details-marker {
-  display: none; /* Safari için */
+  display: none;
 }
 
 .yayin-ozet summary i {
   transition: transform var(--gecis);
 }
 
-/* Açıkken ok yukarı dönsün */
 .yayin-ozet[open] summary i {
   transform: rotate(180deg);
 }
 
-.yayin-ozet p {
-  margin: 0.75rem 0 0;
-  padding: 0.9rem 1rem;
-  border-radius: 10px;
-  background-color: var(--kirik-beyaz);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  animation: liste-belir 0.3s ease;
+/* ⭐ details içeriği: 0'dan "auto" yüksekliğe animasyon */
+.yayin-ozet::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s ease,
+    content-visibility 0.4s allow-discrete;
 }
 
-/* Erişim butonu */
+.yayin-ozet[open]::details-content {
+  block-size: auto;
+}
+
+.yayin-ozet p {
+  margin: 0.6rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid var(--tur-rengi);
+  border-radius: 0 10px 10px 0;
+  background-color: var(--kirik-beyaz);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ---------- Erişim butonu: yuvarlak ok, üzerine gelince yazı açılır ---------- */
 .erisim-dugmesi {
   display: inline-flex;
+  flex-direction: row-reverse;   /* ok solda, yazı sağda açılsın */
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--lacivert);
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--cizgi);
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--lacivert);
   text-decoration: none;
   transition:
     background-color var(--gecis),
+    border-color var(--gecis),
     color var(--gecis);
 }
 
-.erisim-dugmesi:hover {
+/* Yazı başta 0 genişlikte: sadece ok görünür */
+.erisim-yazisi {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.35s ease,
+    opacity 0.25s ease,
+    margin-left 0.35s ease;
+}
+
+.erisim-dugmesi i {
+  font-size: 0.9rem;
+  transition: transform 0.35s ease;
+}
+
+.yayin-ogesi:hover .erisim-dugmesi {
+  border-color: var(--lacivert);
+}
+
+.erisim-dugmesi:hover,
+.erisim-dugmesi:focus-visible {
   background-color: var(--lacivert);
+  border-color: var(--lacivert);
   color: var(--beyaz);
 }
 
-/* Telefonda: yıl üstte, buton altta */
+.erisim-dugmesi:hover .erisim-yazisi,
+.erisim-dugmesi:focus-visible .erisim-yazisi {
+  max-width: 60px;
+  margin-left: 0.4rem;
+  opacity: 1;
+}
+
+.erisim-dugmesi:hover i,
+.erisim-dugmesi:focus-visible i {
+  transform: rotate(45deg);
+}
+
+/* ---------- Telefon: yıl çizginin üstünde, kartlar altında ---------- */
 @media (max-width: 767.98px) {
+  .yayin-listesi {
+    --cizgi-x: 6px;
+    gap: 1.5rem;
+  }
+
+  .yil-grubu {
+    grid-template-columns: 1fr;
+  }
+
+  .yil-etiketi {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    top: auto;             /* masaüstündeki sticky kaydırmasını sıfırla */
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    padding: 0 0 0 1.75rem;
+    font-size: 1.5rem;
+    text-align: left;
+  }
+
+  .yil-etiketi::before {
+    top: 0.2rem;
+    left: -2px;
+    right: auto;
+  }
+
+  .yil-etiketi::after {
+    margin: 0;
+  }
+
+  .yil-yayinlari {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 1.75rem;
+  }
+
+  .yayin-ogesi::before {
+    left: calc(-1.75rem + 1px);
+  }
+
+  .yayin-ogesi::after {
+    left: calc(-1.75rem + 13px);
+    width: calc(1.75rem - 13px);
+  }
+
   .yayin-ogesi {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: 1.25rem;
+    gap: 0.6rem;
+    padding: 1rem;
   }
 
   .erisim-dugmesi {
     justify-self: start;
+  }
+
+  /* Dokunmatikte hover yok: yazı hep görünsün */
+  .erisim-yazisi {
+    max-width: none;
+    margin-left: 0.4rem;
+    opacity: 1;
   }
 }
